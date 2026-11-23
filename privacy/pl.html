@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>Polityka prywatności — TapeLoop</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #f5f6f8; color: #1b1f24;
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+    h2 { font-size: 20px; margin: 32px 0 10px; padding-top: 12px; border-top: 1px solid #dfe3e8; }
+    p, li { margin: 8px 0; }
+    .meta { color: #57606a; font-size: 14px; margin-bottom: 24px; }
+    .note { background: #eef4ff; border-left: 4px solid #3867d6; padding: 12px 16px; margin: 20px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; border: 1px solid #dfe3e8; padding: 9px 11px; }
+    th { background: #eceff3; }
+    a { color: #2457b8; }
+    code { background: #eceff3; padding: 1px 4px; border-radius: 3px; font-size: 14px; }
+    .lang-nav { font-size: 14px; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="lang-nav"><a href="index.html">English</a> · <a href="pl.html">Polski</a></p>
+
+  <h1>Polityka prywatności</h1>
+  <p class="meta"><strong>Aplikacja:</strong> TapeLoop (pakiet Android <code>pl.pbochenski.track4</code>)<br>
+  <strong>Deweloper:</strong> pbochenski<br>
+  <strong>Data wejścia w życie:</strong> 23 listopada 2026 r.</p>
+
+  <p>Niniejsza polityka wyjaśnia, jak rejestrator wielośladowy i stacja muzyczna TapeLoop traktuje Twoje
+  dane. TapeLoop został zaprojektowany do pracy offline: nagrania, projekty, teksty piosenek, akordy,
+  sample i ustawienia MIDI pozostają na Twoim urządzeniu. Nie prowadzimy serwera dla projektów i nie
+  wysyłamy Twoich nagrań. Polityka nie obejmuje przetwarzania danych przez Google w związku z korzystaniem
+  z Google Play.</p>
+
+  <div class="note"><strong>Krótko mówiąc:</strong> brak konta, reklam, śledzenia i sprzedaży danych.
+  Dźwięk jest przetwarzany lokalnie. Jedynymi danymi wysyłanymi poza urządzenie jest raport o awarii
+  do Google Firebase Crashlytics oraz informacje o zakupie obsługiwane przez Google Play w przypadku
+  zakupu wersji Pro.</div>
+
+  <h2>1. W skrócie</h2>
+  <table>
+    <thead><tr><th>Dane lub dostęp</th><th>Co się z nimi dzieje</th></tr></thead>
+    <tbody>
+      <tr><td>Nagrania</td><td>Rejestrowane z mikrofonu dopiero po naciśnięciu przycisku nagrywania. Przetwarzane na urządzeniu i zapisywane w projekcie. Nie są wysyłane ani do nas, ani do chmury.</td></tr>
+      <tr><td>Teksty piosenek, akordy i ustawienia projektu</td><td>Wpisane lub zmienione przez Ciebie, zapisywane lokalnie w projekcie oraz w prywatnym autosave aplikacji. Nie są wysyłane.</td></tr>
+      <tr><td>Sample, pliki WAV, presety i mapy MIDI</td><td>Importowane przez Ciebie przez selektor plików Androida i przechowywane na urządzeniu lub w pliku projektu. Nie są wysyłane.</td></tr>
+      <tr><td>Mikrofon</td><td>Używany wyłącznie do nagrywania i podglądu poziomu sygnału na żywo. Nagrywanie rozpoczyna się tylko wtedy, gdy je uruchomisz; po przejściu aplikacji w tło przechwytywanie jest zatrzymywane.</td></tr>
+      <tr><td>Pliki na urządzeniu</td><td>Dostęp wyłącznie przez systemowy selektor dokumentów, do plików, które sam wybierzesz do otwarcia lub zapisu. Aplikacja nie ma szerokiego dostępu do pamięci.</td></tr>
+      <tr><td>Urządzenia USB audio i MIDI</td><td>Używane tylko wtedy, gdy podłączysz i wybierzesz urządzenie, do odtwarzania lub sterowania nutami. Nazwy urządzeń są zachowywane lokalnie w ustawieniach.</td></tr>
+      <tr><td>Raporty o awariach</td><td>Wysyłane do Google Firebase Crashlytics w razie awarii aplikacji, aby pomóc nam naprawiać błędy.</td></tr>
+      <tr><td>Zakup Pro</td><td>W całości obsługiwany przez Google Play. Aplikacja otrzymuje wyłącznie status uprawnienia oraz token zakupu potrzebny do odblokowania wersji Pro.</td></tr>
+      <tr><td>Konta, identyfikator reklamowy, lokalizacja</td><td>Nie są zbierane. Aplikacja nie ma logowania ani SDK reklamowego.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Dane przechowywane na urządzeniu</h2>
+  <p>TapeLoop przechowuje lokalnie następujące dane:</p>
+  <ul>
+    <li>Nagrane take'y, stan taśmy oraz wyeksportowane miksy WAV.</li>
+    <li>Pliki projektów (pakiety ZIP <code>.4track</code>), pliki konfiguracji MIDI (<code>.json</code>) oraz presety VA (<code>.json</code>).</li>
+    <li>Paczki sampli i pojedyncze pliki WAV importowane do perkusji, slicera i samplera.</li>
+    <li>Teksty piosenek i akordy, nazwę projektu, BPM oraz ustawienia miksera, efektów i instrumentów.</li>
+    <li>Ostatnio wybrane urządzenie MIDI oraz przypisania pokręteł do kontrolerów MIDI.</li>
+    <li>Ukrytą kopię bieżącej sesji <code>_autosave</code> w prywatnej pamięci aplikacji, dzięki której praca przetrwa ponowne uruchomienie procesu.</li>
+  </ul>
+  <p>Projekty użytkownika są zapisywane w wybranej przez Ciebie lokalizacji za pomocą selektora dokumentów
+  Androida. Autosave znajduje się w prywatnym katalogu aplikacji. TapeLoop nie ma własnej pamięci w chmurze
+  dla projektów. Funkcja kopii zapasowej Androida może — jeśli jest włączona w ustawieniach urządzenia —
+  skopiować prywatny autosave na Twoje konto Google. To mechanizm systemowy, którym zarządzasz w ustawieniach
+  Androida.</p>
+
+  <h2>3. Uprawnienia i dostęp do urządzenia</h2>
+  <ul>
+    <li><strong>RECORD_AUDIO</strong> — przechwytywanie i monitoring mikrofonu. Dźwięk nie jest rejestrowany poza procesem nagrywania.</li>
+    <li><strong>MODIFY_AUDIO_SETTINGS</strong> — ustawienia tras audio podczas odtwarzania i nagrywania.</li>
+    <li><strong>USB host / MIDI</strong> (funkcje opcjonalne) — komunikacja z interfejsami audio i kontrolerami MIDI, które podłączysz i wybierzesz.</li>
+    <li><strong>Selektor dokumentów</strong> — odczyt i zapis wyłącznie wskazanych przez Ciebie plików; aplikacja nie prosi o szerokie uprawnienia do pamięci.</li>
+  </ul>
+  <p>Aplikacja nie prosi o dostęp do kontaktów, aparatu, dokładnej lokalizacji, logów połączeń, SMS-ów,
+  zdjęć ani historii przeglądania. Dostęp do sieci jest wykorzystywany wyłącznie do raportowania awarii
+  oraz rozliczeń Google Play.</p>
+
+  <h2>4. Jak wykorzystujemy dane</h2>
+  <ul>
+    <li>Do rejestrowania, odtwarzania, edycji, miksowania i eksportu dźwięku w całości na urządzeniu.</li>
+    <li>Do zapisywania i przywracania projektów, autosave, presetów, sampli i przypisań kontrolerów MIDI.</li>
+    <li>Do wyświetlania bieżącego poziomu sygnału oraz reagowania na nuty i ruchy pokręteł z kontrolera MIDI.</li>
+    <li>Do diagnozowania awarii za pomocą Firebase Crashlytics.</li>
+    <li>Do weryfikacji opcjonalnego jednorazowego zakupu Pro przez Google Play i odblokowania funkcji Pro.</li>
+  </ul>
+  <p>Nie wykorzystujemy danych do reklam, profilowania, analityki behawioralnej ani automatycznego
+  podejmowania decyzji.</p>
+
+  <h2>5. Komu udostępniamy dane</h2>
+  <p>Nie sprzedajemy danych i nie udostępniamy nikomu Twoich nagrań ani projektów. Jedynymi podmiotami
+  zewnętrznymi otrzymującymi dane są:</p>
+  <table>
+    <thead><tr><th>Odbiorca</th><th>Cel</th><th>Dane</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Google LLC — Firebase Crashlytics</td>
+        <td>Diagnozowanie awarii i naprawianie błędów.</td>
+        <td>Raporty o awariach zawierające ślad stosu, wersję aplikacji, model urządzenia, wersję Androida, język/lokalizację i czas awarii. Nie dołączamy dźwięku, tekstów, akordów ani plików projektów i nie ustawiamy identyfikatorów użytkownika ani niestandardowych kluczy awarii.</td>
+      </tr>
+      <tr>
+        <td>Google LLC — Google Play Billing</td>
+        <td>Sprzedaż i przywracanie opcjonalnego odblokowania Pro.</td>
+        <td>Status zakupu, identyfikator produktu (<code>pro</code>), token zakupu i wynik potwierdzenia. Google Play obsługuje metody płatności i dane rozliczeniowe; aplikacja nigdy nie otrzymuje numeru karty.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Google przetwarza te dane na własnych zasadach:
+  <a href="https://policies.google.com/privacy">Polityka prywatności Google</a> oraz
+  <a href="https://firebase.google.com/support/privacy">przetwarzanie danych w Firebase</a>.
+  Żadne inne firmy, reklamodawcy, dostawcy analityki ani brokerzy danych nie otrzymują danych z TapeLoop.</p>
+
+  <h2>6. Danych, których nie zbieramy</h2>
+  <ul>
+    <li>Konta, imienia, adresu e-mail ani hasła w aplikacji (adres kontaktowy służy wyłącznie do odpowiedzi na Twoje zapytania o prywatność).</li>
+    <li>Dokładnej ani przybliżonej lokalizacji, kontaktów, logów połączeń, SMS-ów, zdjęć, aparatu ani historii przeglądania.</li>
+    <li>Identyfikatora reklamowego, śledzenia między aplikacjami, analityki behawioralnej ani plików cookie w aplikacji.</li>
+    <li>Przesyłania głosu, usług zamiany mowy na tekst ani kopii zapasowej w chmurze prowadzonej przez nas.</li>
+    <li>Danych osobowych ani szczególnej kategorii danych wymaganych do korzystania z podstawowego rejestratora.</li>
+  </ul>
+
+  <h2>7. Przechowywanie i usuwanie danych</h2>
+  <ul>
+    <li>Projekty, nagrania, sample i ustawienia pozostają na urządzeniu do momentu ich usunięcia lub odinstalowania aplikacji.</li>
+    <li>Autosave jest nadpisywany w trakcie pracy i usuwany po wyczyszczeniu danych aplikacji lub jej odinstalowaniu.</li>
+    <li>Raporty o awariach są przechowywane przez Google zgodnie z
+      <a href="https://firebase.google.com/support/privacy">zasadami retencji Google</a>; wykorzystujemy je wyłącznie do naprawy awarii.</li>
+    <li>Ewidencja zakupów jest przechowywana przez Google Play na jego własnych zasadach.</li>
+  </ul>
+  <p>Aby usunąć dane lokalne, usuń utworzone projekty i pliki, wyczyść dane TapeLoop w ustawieniach
+  Androida lub odinstaluj aplikację. W przypadku danych z raportów awarii napisz na adres podany poniżej.</p>
+
+  <h2>8. Twoje wybory i prawa</h2>
+  <ul>
+    <li>Sam decydujesz, kiedy przyznać lub cofnąć dostęp do mikrofonu w ustawieniach Androida.</li>
+    <li>Sam wybierasz pliki, do których aplikacja ma dostęp, za pomocą systemowego selektora.</li>
+    <li>Wszystkimi danymi projektów zarządzasz bezpośrednio na urządzeniu — nie ma konta, które trzeba usuwać.</li>
+    <li>W zależności od kraju możesz mieć prawo dostępu, sprostowania, usunięcia, ograniczenia lub wniesienia sprzeciwu wobec przetwarzania danych oraz prawo do przenoszenia danych. Zapytania kieruj na adres <a href="mailto:pawel.bochenski@gmail.com">pawel.bochenski@gmail.com</a>.</li>
+  </ul>
+
+  <h2>9. Dzieci</h2>
+  <p>TapeLoop to narzędzie do tworzenia muzyki i nie jest skierowane do dzieci poniżej 13. roku życia
+  (lub 16. roku życia w EEA/Wielkiej Brytanii). Nie zbieramy świadomie danych osobowych od dzieci. Jeśli
+  uważasz, że dziecko przekazało dane osobowe, napisz do nas, a rozwiążemy tę sytuację.</p>
+
+  <h2>10. Bezpieczeństwo</h2>
+  <p>Projekty są przechowywane w prywatnym katalogu aplikacji lub w wybranej przez Ciebie lokalizacji.
+  TapeLoop nie szyfruje sam plików projektów, dlatego zabezpiecz urządzenie blokadą ekranu i zachowaj
+  ostrożność przy udostępnianiu wyeksportowanych plików i paczek sampli. Dane wysyłane do Google są
+  przesyłane przez HTTPS.</p>
+
+  <h2>11. Zmiany polityki</h2>
+  <p>Możemy zaktualizować tę politykę, gdy zmieni się aplikacja lub nasze praktyki. Aktualna wersja
+  wraz z datą wejścia w życie jest zawsze dostępna pod tym publicznym adresem URL. Istotne zmiany zostaną
+  tutaj uwzględnione.</p>
+
+  <h2>12. Kontakt</h2>
+  <p>Deweloper: pbochenski<br>
+  Kontakt w sprawach prywatności: <a href="mailto:pawel.bochenski@gmail.com">pawel.bochenski@gmail.com</a></p>
+</main>
+</body>
+</html>
