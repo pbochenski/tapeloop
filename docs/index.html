@@ -4,316 +4,780 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="index, follow">
-  <title>Privacy Policy / Polityka prywatności — TapeLoop</title>
+  <meta name="theme-color" content="#0f1017">
+  <title data-en="TapeLoop — 4-track tape loop studio for Android" data-pl="TapeLoop — czterośladowy magnetofon pętlowy na Androida">TapeLoop — 4-track tape loop studio for Android</title>
+  <meta name="description" content="TapeLoop is a four-track tape recorder and music workstation for Android. Record, loop, play instruments, shape the mix, automate knobs and export WAV files offline.">
+  <meta property="og:title" content="TapeLoop — 4-track tape loop studio">
+  <meta property="og:description" content="A four-track tape recorder and music workstation for Android. Offline, loop-based, with six instruments and nine master effects.">
+  <meta property="og:image" content="https://pbochenski.github.io/tapeloop/img/feature-graphic.png">
+  <meta property="og:url" content="https://pbochenski.github.io/tapeloop/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
-    :root { color-scheme: light; }
-    body { margin: 0; background: #f5f6f8; color: #1b1f24;
-      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
-    h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
-    h2 { font-size: 20px; margin: 32px 0 10px; padding-top: 12px; border-top: 1px solid #dfe3e8; }
-    p, li { margin: 8px 0; }
-    .meta { color: #57606a; font-size: 14px; margin-bottom: 24px; }
-    .note { background: #eef4ff; border-left: 4px solid #3867d6; padding: 12px 16px; margin: 20px 0; }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
-    th, td { text-align: left; vertical-align: top; border: 1px solid #dfe3e8; padding: 9px 11px; }
-    th { background: #eceff3; }
-    a { color: #2457b8; }
-    code { background: #eceff3; padding: 1px 4px; border-radius: 3px; font-size: 14px; }
-    .lang-nav { font-size: 14px; margin-bottom: 12px; }
-    .links { list-style: none; padding: 0; margin: 0 0 20px;
-      display: flex; flex-wrap: wrap; gap: 8px 20px; }
-    .links a { font-weight: 600; }
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --bg: #0f1017;
+      --text: #f3f5fb;
+      --muted: #9aa3b8;
+      --line: rgba(255, 255, 255, .1);
+      --blue: #4f8dff;
+      --green: #3ddc97;
+      --purple: #a78bfa;
+      --orange: #f59e42;
+      --pink: #f0a0b4;
+      --red: #ef5350;
+      --accent: var(--green);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color-scheme: dark;
+    }
+    html { scroll-behavior: smooth; scroll-snap-type: y proximity; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body { margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.65 var(--sans); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; }
+    a { color: inherit; }
+    .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+    /* ---------- background layers ---------- */
+    .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      background:
+        radial-gradient(1100px 640px at 78% -12%, rgba(79, 141, 255, .18), transparent 62%),
+        radial-gradient(860px 620px at 4% 38%, rgba(240, 160, 180, .11), transparent 60%),
+        radial-gradient(820px 600px at 92% 96%, rgba(61, 220, 151, .12), transparent 62%),
+        linear-gradient(180deg, #0e0f16, #13151f 55%, #0e0f16); }
+    .bg::before { content: ""; position: absolute; inset: -20%; opacity: .9;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(58% 52% at 50% 42%, #000 0%, transparent 80%);
+      mask-image: radial-gradient(58% 52% at 50% 42%, #000 0%, transparent 80%); }
+    .bg::after { content: ""; position: absolute; inset: 0; opacity: .22; mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"); }
+    .bg-reel { position: absolute; color: #7aa2ff; opacity: .075; will-change: transform;
+      transform-origin: 50% 50%; }
+    .bg-reel-a { width: 48vmin; height: 48vmin; right: -9vmin; top: 5vh; }
+    .bg-reel-b { width: 36vmin; height: 36vmin; left: -10vmin; top: 56vh; color: var(--pink); opacity: .085; }
+    .tape { position: absolute; left: 0; right: 0; bottom: -2vh; height: 36vh; opacity: .4;
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent);
+      mask-image: linear-gradient(180deg, transparent, #000 22%, #000 78%, transparent); }
+    .tape-move { display: flex; flex-direction: column; gap: 6px; width: max-content; height: 100%;
+      will-change: transform; }
+    .lane { display: flex; align-items: center; gap: 2px; flex: 1 1 0; min-height: 0; }
+    .lane i { display: block; flex: 0 0 4px; width: 4px; border-radius: 2px; background: currentColor; }
+    .lane:nth-child(1) { color: var(--blue); }
+    .lane:nth-child(2) { color: var(--green); }
+    .lane:nth-child(3) { color: var(--purple); }
+    .lane:nth-child(4) { color: var(--orange); }
+
+    /* ---------- chrome: header, dots ---------- */
+    .top { position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px clamp(16px, 4vw, 40px);
+      background: linear-gradient(180deg, rgba(15, 16, 23, .88), rgba(15, 16, 23, 0)); }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none;
+      font-weight: 750; letter-spacing: -.01em; font-size: 17px; }
+    .brand svg { width: 30px; height: 30px; }
+    .langswitch { display: flex; align-items: center; gap: 2px; padding: 3px;
+      border: 1px solid var(--line); border-radius: 999px; background: rgba(15, 16, 23, .65); }
+    .langswitch button { appearance: none; border: 0; background: transparent; color: var(--muted);
+      font: 700 12px/1 var(--mono); letter-spacing: .1em; padding: 7px 11px; border-radius: 999px;
+      cursor: pointer; transition: background .2s, color .2s; }
+    .langswitch button[aria-pressed="true"] { background: var(--text); color: #0f1017; }
+    .dots { position: fixed; right: clamp(10px, 2vw, 26px); top: 50%; transform: translateY(-50%);
+      z-index: 20; display: flex; flex-direction: column; gap: 14px; }
+    .dots a { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, .22);
+      transition: background .25s, transform .25s; }
+    .dots a.on { background: var(--green); transform: scale(1.5); }
+    .dots a:hover { background: rgba(255, 255, 255, .55); }
+    @media (max-width: 820px) { .dots { display: none; } }
+
+    /* ---------- panels ---------- */
+    main { position: relative; z-index: 1; }
+    .panel { position: relative; min-height: 100svh; scroll-snap-align: start; overflow: hidden;
+      display: flex; align-items: center;
+      padding: clamp(86px, 11vh, 126px) clamp(18px, 5vw, 64px) clamp(46px, 8vh, 88px); }
+    .panel + .panel { border-top: 1px solid rgba(255, 255, 255, .045); }
+    .wrap { position: relative; z-index: 2; width: min(1140px, 100%); margin: 0 auto; }
+    .decor { position: absolute; z-index: 0; color: var(--accent); opacity: .11;
+      pointer-events: none; will-change: transform; }
+    .d-tr { width: 400px; height: 400px; right: -130px; top: -50px; }
+    .d-bl { width: 330px; height: 330px; left: -120px; bottom: -80px; }
+    .d-wave { width: 560px; height: 110px; left: -70px; top: 12%; opacity: .09; }
+    @media (max-width: 900px) { .d-tr, .d-bl { width: 260px; height: 260px; } }
+
+    /* ---------- type ---------- */
+    .kicker { display: inline-flex; align-items: center; gap: 10px;
+      font: 700 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent); }
+    .kicker::before { content: ""; width: 26px; height: 1px; background: currentColor; opacity: .8; }
+    h1 { font-size: clamp(50px, 9.4vw, 104px); line-height: .95; letter-spacing: -.035em;
+      margin: 14px 0 18px; font-weight: 800; }
+    h1 .dot { color: var(--green); }
+    h2 { font-size: clamp(30px, 4.4vw, 50px); line-height: 1.06; letter-spacing: -.02em;
+      margin: 14px 0 16px; font-weight: 800; }
+    h3 { font-size: 16px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 6px; font-weight: 700; }
+    .tagline { font-size: clamp(20px, 2.2vw, 26px); font-weight: 650; letter-spacing: -.015em;
+      color: #e8ecf8; margin: 0 0 12px; }
+    .lede { font-size: clamp(17px, 1.75vw, 20px); color: #ccd3e6; max-width: 58ch; margin: 0 0 26px; }
+    .fine { color: var(--muted); font-size: 14.5px; margin: 0; }
+    .center .wrap { max-width: 1000px; }
+    .center .copy { text-align: center; }
+    .center .lede { margin-left: auto; margin-right: auto; }
+    .center .chips, .center .cta-row { justify-content: center; }
+    .center .cards { text-align: left; }
+    .copy { position: relative; }
+
+    /* ---------- chips, buttons ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 28px; padding: 0; list-style: none; }
+    .chips li { padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255, 255, 255, .04); font: 700 12px/1.2 var(--mono); letter-spacing: .05em;
+      text-transform: uppercase; color: #dfe4f3; }
+    .chips li:nth-child(4n+1) { color: var(--blue); border-color: rgba(79, 141, 255, .35); }
+    .chips li:nth-child(4n+2) { color: var(--green); border-color: rgba(61, 220, 151, .35); }
+    .chips li:nth-child(4n+3) { color: var(--purple); border-color: rgba(167, 139, 250, .35); }
+    .chips li:nth-child(4n+4) { color: var(--orange); border-color: rgba(245, 158, 66, .35); }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; }
+    .play { display: inline-block; line-height: 0; border-radius: 10px; transition: transform .2s; }
+    .play:hover { transform: translateY(-2px); }
+    .play img { height: 54px; width: auto; display: block; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px;
+      border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04);
+      color: var(--text); text-decoration: none; font-weight: 650; font-size: 15px;
+      transition: background .2s, border-color .2s, transform .2s; }
+    .btn:hover { background: rgba(255, 255, 255, .09); border-color: rgba(255, 255, 255, .22);
+      transform: translateY(-1px); }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* ---------- cards and bullet lists ---------- */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(212px, 1fr)); gap: 14px;
+      margin: 26px 0 0; padding: 0; list-style: none; }
+    .card { padding: 18px; border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .018)); }
+    .card .num { display: block; font: 700 11px/1 var(--mono); letter-spacing: .14em;
+      color: var(--green); margin-bottom: 12px; }
+    .card:nth-child(4n+1) .num { color: var(--blue); }
+    .card:nth-child(4n+2) .num { color: var(--green); }
+    .card:nth-child(4n+3) .num { color: var(--purple); }
+    .card:nth-child(4n+4) .num { color: var(--orange); }
+    .card p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+    .list { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .list li { position: relative; padding-left: 22px; color: #cfd5e6; font-size: 15.5px; line-height: 1.6; }
+    .list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 9px;
+      border-radius: 2px; background: var(--accent); opacity: .9; }
+    .list strong { color: var(--text); font-weight: 650; }
+
+    /* ---------- layouts ---------- */
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(24px, 5vw, 60px);
+      align-items: center; }
+    .split { display: grid; grid-template-columns: 1.02fr .98fr; gap: clamp(26px, 5vw, 64px);
+      align-items: center; }
+    .split.rev .copy { order: 2; }
+    .split.rev .shots { order: 1; }
+    #hero { --accent: var(--green); }
+    #what { --accent: var(--purple); }
+    #record { --accent: var(--blue); }
+    #instruments { --accent: var(--orange); }
+    #fx { --accent: var(--pink); }
+    #export { --accent: var(--green); }
+    #pro { --accent: var(--purple); }
+    .panel { --decor: var(--accent); }
+
+    /* ---------- phone frames and shots ---------- */
+    .shots { display: flex; flex-wrap: wrap; gap: clamp(16px, 3vw, 30px); justify-content: center;
+      align-items: flex-start; }
+    .shot { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; }
+    .shot:nth-child(2) { margin-top: clamp(0px, 6vh, 54px); }
+    .shot figcaption { font: 700 11.5px/1.5 var(--mono); letter-spacing: .07em; text-transform: uppercase;
+      color: var(--muted); text-align: center; max-width: 30ch; }
+    .phone { position: relative; width: clamp(190px, 23vw, 246px); aspect-ratio: 1080 / 2340;
+      padding: 8px; border-radius: 36px;
+      background: linear-gradient(155deg, #3b3f4d, #15171f 48%, #2a2d38);
+      box-shadow: 0 34px 70px -22px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .09); }
+    .phone img { display: block; width: 100%; height: 100%; object-fit: cover;
+      object-position: top center; border-radius: 28px; background: #e9e5dd;
+      box-shadow: 0 0 66px -12px var(--accent); }
+    .stage { position: relative; display: flex; justify-content: center; }
+    .stage .glow { position: absolute; z-index: 0; width: 116%; height: 78%; top: 11%; left: -8%;
+      background: radial-gradient(closest-side, rgba(79, 141, 255, .3), transparent 72%);
+      filter: blur(22px); }
+    .stage .shot { position: relative; z-index: 1; }
+    .hero-chips { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+    .t { position: absolute; font: 800 13px/1 var(--mono); letter-spacing: .04em;
+      padding: 10px 13px; border-radius: 12px; color: #0f1017;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .45); will-change: transform; }
+    .t1 { background: var(--blue); left: 3%; top: 14%; rotate: -6deg; }
+    .t2 { background: var(--green); left: 0; top: 58%; rotate: 4deg; }
+    .t3 { background: var(--purple); right: 4%; top: 22%; rotate: 5deg; }
+    .t4 { background: var(--orange); right: 0; top: 68%; rotate: -4deg; }
+
+    /* ---------- pro ---------- */
+    .pro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px;
+      margin: 26px 0 22px; padding: 0; list-style: none; text-align: left; }
+    .pro-grid li { display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .035);
+      font-weight: 600; font-size: 15px; }
+    .pro-grid li::before { content: ""; flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .pro { padding: 30px clamp(20px, 4vw, 40px); border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(180deg, rgba(167, 139, 250, .09), rgba(255, 255, 255, .02)); }
+
+    /* ---------- footer ---------- */
+    footer { position: relative; z-index: 1; padding: 40px clamp(18px, 5vw, 64px) 46px;
+      border-top: 1px solid var(--line); background: rgba(10, 11, 17, .74); }
+    .foot { width: min(1140px, 100%); margin: 0 auto; display: flex; flex-wrap: wrap;
+      gap: 22px 40px; justify-content: space-between; align-items: flex-start; }
+    .foot-title { font-weight: 750; font-size: 17px; letter-spacing: -.01em; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0;
+      list-style: none; font-size: 14px; }
+    footer a { color: #c6cde0; text-decoration: none; border-bottom: 1px solid transparent;
+      transition: color .2s, border-color .2s; }
+    footer a:hover { color: var(--text); border-color: currentColor; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .split { grid-template-columns: 1fr; }
+      .split.rev .copy { order: 0; }
+      .split.rev .shots { order: 1; }
+      .hero-copy { text-align: center; }
+      .hero-copy .lede { margin-left: auto; margin-right: auto; }
+      .hero-copy .chips, .hero-copy .cta-row { justify-content: center; }
+      .hero-chips { display: none; }
+      .d-wave { display: none; }
+    }
+    @media (max-width: 520px) {
+      .play img { height: 46px; }
+      .phone { width: min(225px, 66vw); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .play, .btn, .dots a { transition: none; }
+    }
   </style>
 </head>
 <body>
+
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="s-reel" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 10"/>
+      <circle cx="100" cy="100" r="34" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="100" cy="100" r="10" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+        <line x1="100" y1="66" x2="100" y2="22"/>
+        <line x1="129" y1="83" x2="167" y2="61"/>
+        <line x1="129" y1="117" x2="167" y2="139"/>
+        <line x1="100" y1="134" x2="100" y2="178"/>
+        <line x1="71" y1="117" x2="33" y2="139"/>
+        <line x1="71" y1="83" x2="33" y2="61"/>
+      </g>
+    </symbol>
+    <symbol id="s-ring" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 12"/>
+      <circle cx="100" cy="100" r="28" fill="currentColor" opacity=".2"/>
+    </symbol>
+    <symbol id="s-wave" viewBox="0 0 600 120" preserveAspectRatio="none">
+      <path d="M0 60 C30 10 60 10 90 60 S150 110 180 60 S240 10 270 60 S330 110 360 60 S420 10 450 60 S510 110 540 60 S585 25 600 60"
+        fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true">
+  <svg class="bg-reel bg-reel-a" viewBox="0 0 200 200" data-speed="0.05" data-rot="0.12"><use href="#s-reel"/></svg>
+  <svg class="bg-reel bg-reel-b" viewBox="0 0 200 200" data-speed="0.09" data-rot="-0.08"><use href="#s-reel"/></svg>
+  <div class="tape">
+    <div class="tape-move" id="tapeMove"></div>
+  </div>
+</div>
+
+<header class="top">
+  <a class="brand" href="#hero" aria-label="TapeLoop">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="2.5" y="6" width="27" height="20" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="11" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="21" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <circle cx="11" cy="16" r="1.2" fill="currentColor"/>
+      <circle cx="21" cy="16" r="1.2" fill="currentColor"/>
+    </svg>
+    <span>TapeLoop</span>
+  </a>
+  <div class="langswitch" role="group" aria-label="Language / Język">
+    <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang-btn="pl" aria-pressed="false">PL</button>
+  </div>
+</header>
+
+<nav class="dots" aria-label="Sections">
+  <a href="#hero" data-en-aria="Top" data-pl-aria="Góra"></a>
+  <a href="#what" data-en-aria="What is TapeLoop" data-pl-aria="Czym jest TapeLoop"></a>
+  <a href="#record" data-en-aria="Recording" data-pl-aria="Nagrywanie"></a>
+  <a href="#instruments" data-en-aria="Instruments" data-pl-aria="Instrumenty"></a>
+  <a href="#fx" data-en-aria="Effects and automation" data-pl-aria="Efekty i automatyzacja"></a>
+  <a href="#export" data-en-aria="Mix, edit and export" data-pl-aria="Miks, edycja i eksport"></a>
+  <a href="#pro" data-en-aria="Pro" data-pl-aria="Pro"></a>
+</nav>
+
 <main>
-  <p class="lang-nav"><a href="#en">English</a> · <a href="#pl">Polski</a></p>
-  <ul class="links">
-    <li><a href="en.html">Privacy Policy</a></li>
-    <li><a href="https://github.com/pbochenski/tapeloop/issues">Issues</a></li>
-  </ul>
-  <p class="note">This page contains the full privacy policy in both English and Polish. See
-  <a href="en.html">English only</a> or <a href="pl.html">tylko po polsku</a>.</p>
-<article id="en">
-<h1>Privacy Policy</h1>
-  <p class="meta"><strong>App:</strong> TapeLoop (Android package <code>pl.pbochenski.track4</code>)<br>
-  <strong>Developer:</strong> pbochenski<br>
-  <strong>Effective date:</strong> 23 November 2026</p>
 
-  <p>This policy explains how the TapeLoop multitrack audio recorder and music workstation handles your
-  data. TapeLoop is designed to work offline: your recordings, projects, lyrics, chords, samples and MIDI
-  settings stay on your device. We do not run a server for your projects and we do not upload your
-  recordings. This policy does not cover Google's own processing of data when you use Google Play.</p>
+  <!-- 1 · HERO -->
+  <section class="panel" id="hero">
+    <svg class="decor d-tr" viewBox="0 0 200 200" data-speed="0.14" aria-hidden="true"><use href="#s-ring"/></svg>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="kicker" data-en="Android · offline · 4-track tape studio" data-pl="Android · offline · czterośladowe studio na taśmę">Android · offline · 4-track tape studio</span>
+          <h1>TapeLoop<span class="dot">.</span></h1>
+          <p class="tagline" data-en="A four-track tape loop studio in your pocket." data-pl="Czterośladowy magnetofon pętlowy w Twojej kieszeni.">A four-track tape loop studio in your pocket.</p>
+          <p class="lede" data-en="Record the microphone or another app's sound, play the built-in instruments straight onto tape, loop takes, shape the mix with nine master effects, automate the knobs and export WAV files — all offline on your Android device." data-pl="Nagrywaj mikrofon albo dźwięk z innych aplikacji, graj wbudowanymi instrumentami wprost na taśmę, zapętlaj take'i, kształtuj miks dziewięcioma efektami master, automatyzuj pokrętła i eksportuj pliki WAV — wszystko offline na Twoim Androidzie.">Record the microphone or another app's sound, play the built-in instruments straight onto tape, loop takes, shape the mix with nine master effects, automate the knobs and export WAV files — all offline on your Android device.</p>
+          <ul class="chips">
+            <li data-en="4 tracks" data-pl="4 ślady">4 tracks</li>
+            <li data-en="9 master FX" data-pl="9 efektów master">9 master FX</li>
+            <li data-en="6 instruments" data-pl="6 instrumentów">6 instruments</li>
+            <li data-en="Loops" data-pl="Pętle">Loops</li>
+            <li data-en="Offline" data-pl="Offline">Offline</li>
+          </ul>
+          <div class="cta-row">
+            <a class="play" href="https://play.google.com/store/apps/details?id=pl.pbochenski.track4" target="_blank" rel="noopener">
+              <img src="img/google-play-badge-en.png" data-en-src="img/google-play-badge-en.png" data-pl-src="img/google-play-badge-pl.png" alt="Get it on Google Play" data-en-alt="Get it on Google Play" data-pl-alt="Pobierz z Google Play" width="646" height="250">
+            </a>
+            <a class="btn" href="manual.html">
+              <span data-en="Read the manual" data-pl="Instrukcja obsługi">Read the manual</span>
+            </a>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="hero-chips" aria-hidden="true">
+            <span class="t t1" data-speed=".24">T1</span>
+            <span class="t t2" data-speed=".14">T2</span>
+            <span class="t t3" data-speed=".19">T3</span>
+            <span class="t t4" data-speed=".1">T4</span>
+          </div>
+          <figure class="shot">
+            <div class="phone">
+              <img src="img/keys.png" alt="TapeLoop KEYS tab with four tape tracks and an on-screen keyboard" data-en-alt="TapeLoop KEYS tab with four tape tracks and an on-screen keyboard" data-pl-alt="Zakładka KEYS w TapeLoop: cztery ślady taśmy i klawiatura ekranowa" width="1080" height="2340">
+            </div>
+            <figcaption data-en="KEYS tab — four tracks over a touch keyboard" data-pl="Zakładka KEYS — cztery ślady nad klawiaturą dotykową">KEYS tab — four tracks over a touch keyboard</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <div class="note"><strong>In short:</strong> no account, no ads, no tracking, no sale of data. Audio is
-  processed locally. The only data sent off the device is an anonymous crash report to Google Firebase
-  Crashlytics, plus the purchase information handled by Google Play when you buy Pro.</div>
+  <!-- 2 · WHAT -->
+  <section class="panel center" id="what">
+    <svg class="decor d-tr" viewBox="0 0 200 200" data-speed="0.12" aria-hidden="true"><use href="#s-ring"/></svg>
+    <div class="wrap">
+      <div class="copy">
+        <span class="kicker" data-en="What is TapeLoop" data-pl="Czym jest TapeLoop">What is TapeLoop</span>
+        <h2 data-en="A four-track studio that fits in a pocket" data-pl="Czterośladowe studio w kieszeni">A four-track studio that fits in a pocket</h2>
+        <p class="lede" data-en="TapeLoop is a four-track tape recorder and music workstation for Android. Everything runs offline on your device, and projects are plain .4track files saved wherever you choose." data-pl="TapeLoop to czterośladowy magnetofon i stacja muzyczna na Androida. Wszystko działa offline na Twoim urządzeniu, a projekty to zwykłe pliki .4track zapisywane tam, gdzie wybierzesz.">TapeLoop is a four-track tape recorder and music workstation for Android. Everything runs offline on your device, and projects are plain .4track files saved wherever you choose.</p>
+      </div>
+      <ul class="cards">
+        <li class="card">
+          <span class="num">01</span>
+          <h3 data-en="Four tracks and a loop" data-pl="Cztery ślady i pętla">Four tracks and a loop</h3>
+          <p data-en="Each track is a waveform with a beat grid, zoom, an arm marker and a red live trace while recording. Drag a selection to make it the loop." data-pl="Każdy ślad to przebieg z siatką taktów, powiększaniem, znacznikiem uzbrojenia i czerwonym podglądem na żywo podczas nagrywania. Przeciągnij zaznaczenie, aby zrobić z niego pętlę.">Each track is a waveform with a beat grid, zoom, an arm marker and a red live trace while recording. Drag a selection to make it the loop.</p>
+        </li>
+        <li class="card">
+          <span class="num">02</span>
+          <h3 data-en="Offline by design" data-pl="Działa offline">Offline by design</h3>
+          <p data-en="No account, no cloud, no network. Takes stay on your device, and the current session autosaves as you go." data-pl="Bez konta, bez chmury, bez sieci. Take'i zostają na Twoim urządzeniu, a bieżąca sesja zapisuje się sama na bieżąco.">No account, no cloud, no network. Takes stay on your device, and the current session autosaves as you go.</p>
+        </li>
+        <li class="card">
+          <span class="num">03</span>
+          <h3 data-en=".4track projects" data-pl="Projekty .4track">.4track projects</h3>
+          <p data-en="One ZIP file holds the audio, mixer, FX and instrument settings, lyrics, automation, samples and MIDI maps." data-pl="Jeden plik ZIP mieści dźwięk, ustawienia miksu, efektów i instrumentów, tekst, automatyzację, sample i mapy MIDI.">One ZIP file holds the audio, mixer, FX and instrument settings, lyrics, automation, samples and MIDI maps.</p>
+        </li>
+        <li class="card">
+          <span class="num">04</span>
+          <h3 data-en="Optional Pro" data-pl="Opcjonalne Pro">Optional Pro</h3>
+          <p data-en="One purchase through Google Play unlocks FM, slicer, sampler, MIDI and more. The rest of the studio is free." data-pl="Jeden zakup w Google Play odblokowuje FM, slicer, sampler, MIDI i więcej. Reszta studia jest darmowa.">One purchase through Google Play unlocks FM, slicer, sampler, MIDI and more. The rest of the studio is free.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-  <h2>1. At a glance</h2>
-  <table>
-    <thead><tr><th>Data or access</th><th>What happens to it</th></tr></thead>
-    <tbody>
-      <tr><td>Audio you record</td><td>Captured from the microphone only after you press record. Processed on the device and saved into your project. Not uploaded and not sent to us.</td></tr>
-      <tr><td>Lyrics, chords and project settings</td><td>Typed or adjusted by you, saved locally in the project and in the app's private autosave slot. Not uploaded.</td></tr>
-      <tr><td>Samples, WAV files, presets and MIDI maps</td><td>Imported by you through the Android file picker and stored on the device or inside a project file. Not uploaded.</td></tr>
-      <tr><td>Microphone</td><td>Used only for recording and live input-level monitoring. Recording starts only when you start it; the app stops capture when it goes to the background.</td></tr>
-      <tr><td>Files on your device</td><td>Accessed only through the system document picker, for files you choose to open or save. No broad storage access.</td></tr>
-      <tr><td>USB audio and MIDI devices</td><td>Used only if you connect and select a device, to play or control notes. Device names are kept locally as part of your settings.</td></tr>
-      <tr><td>Crash reports</td><td>Sent to Google Firebase Crashlytics when the app crashes, to help us fix bugs.</td></tr>
-      <tr><td>Pro purchase</td><td>Processed entirely by Google Play. The app receives only your entitlement status and the purchase token needed to unlock Pro.</td></tr>
-      <tr><td>Accounts, advertising ID, location</td><td>Not collected. There is no login and no advertising SDK.</td></tr>
-    </tbody>
-  </table>
+  <!-- 3 · RECORD -->
+  <section class="panel" id="record">
+    <svg class="decor d-bl" viewBox="0 0 200 200" data-speed="0.14" aria-hidden="true"><use href="#s-ring"/></svg>
+    <div class="wrap">
+      <div class="split">
+        <div class="copy">
+          <span class="kicker" data-en="01 · Recording" data-pl="01 · Nagrywanie">01 · Recording</span>
+          <h2 data-en="Record the mic, or what your headphones hear" data-pl="Nagrywaj mikrofon albo to, co słyszysz w słuchawkach">Record the mic, or what your headphones hear</h2>
+          <p class="lede" data-en="Record the microphone or the sound of another app straight onto the armed track. Stop on silence, punch in at a threshold, or build a loop pass by pass." data-pl="Nagrywaj mikrofon albo dźwięk innej aplikacji wprost na uzbrojony ślad. Zatrzymuj się na ciszy, wskakuj w nagranie po progu albo buduj pętlę przejście po przejściu.">Record the microphone or the sound of another app straight onto the armed track. Stop on silence, punch in at a threshold, or build a loop pass by pass.</p>
+          <ul class="list">
+            <li><strong data-en="MIC source" data-pl="Źródło MIC">MIC source</strong><span data-en=" — input gain 0–400%, a live level meter, rec threshold, monitoring and a lyrics/chords pad." data-pl=" — wzmocnienie 0–400%, miernik poziomu na żywo, próg nagrywania, podsłuch i pole na tekst lub akordy."> — input gain 0–400%, a live level meter, rec threshold, monitoring and a lyrics/chords pad.</span></li>
+            <li><strong data-en="REC vs OVR" data-pl="REC i OVR">REC vs OVR</strong><span data-en=" — replace writes a new take over the tape; overdub mixes it on top. Silence does not punch." data-pl=" — zastępowanie pisze nowy take po taśmie; dogrywanie dokłada go na wierzch. Cisza nie wycina."> — replace writes a new take over the tape; overdub mixes it on top. Silence does not punch.</span></li>
+            <li><strong data-en="System audio" data-pl="Dźwięk systemu">System audio</strong><span data-en=" — records what other apps play. Android asks for screen-recording consent and a notification carries Stop." data-pl=" — nagrywa to, co grają inne aplikacje. Android prosi o zgodę na nagrywanie ekranu, a powiadomienie ma przycisk Stop."> — records what other apps play. Android asks for screen-recording consent and a notification carries Stop.</span></li>
+            <li><strong data-en="Loops" data-pl="Pętle">Loops</strong><span data-en=" — drag a selection to make it the loop; recording starts at the loop start and wraps at its end." data-pl=" — przeciągnij zaznaczenie, aby zrobić z niego pętlę; nagrywanie startuje na jej początku i zawija na końcu."> — drag a selection to make it the loop; recording starts at the loop start and wraps at its end.</span></li>
+            <li><strong data-en="Count-in and REC WAIT" data-pl="Count-in i REC WAIT">Count-in and REC WAIT</strong><span data-en=" — one bar before the take, or start the moment the input crosses rec threshold." data-pl=" — jeden takt przed nagraniem albo start w chwili, gdy sygnał przekroczy próg nagrywania."> — one bar before the take, or start the moment the input crosses rec threshold.</span></li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="phone">
+              <img src="img/mic.png" alt="TapeLoop MIC tab with input gain, level meter and lyrics pad" data-en-alt="TapeLoop MIC tab with input gain, level meter and lyrics pad" data-pl-alt="Zakładka MIC w TapeLoop: wzmocnienie wejścia, miernik poziomu i pole na tekst" width="1080" height="2340" loading="lazy">
+            </div>
+            <figcaption data-en="MIC tab — input gain, meter and lyrics pad" data-pl="Zakładka MIC — wzmocnienie, miernik i pole na tekst">MIC tab — input gain, meter and lyrics pad</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>2. Data stored on your device</h2>
-  <p>TapeLoop keeps the following data locally:</p>
-  <ul>
-    <li>Audio takes, tape state and exported WAV mixes.</li>
-    <li>Project files (<code>.4track</code> ZIP packages), MIDI configuration files (<code>.json</code>) and VA presets (<code>.json</code>).</li>
-    <li>Sample packs and individual WAV files you import for the drum machine, slicer and sampler.</li>
-    <li>Lyrics and chords text, project name, BPM, mixer, effects and instrument settings.</li>
-    <li>The last connected MIDI device and learned MIDI-to-control bindings.</li>
-    <li>A hidden <code>_autosave</code> copy of the current session in the app's private storage, so your work survives a process restart.</li>
-  </ul>
-  <p>User projects are saved to a location you choose with the Android document picker. The autosave lives
-  in the app's private directory. TapeLoop has no cloud storage for projects. Android's own backup feature
-  may copy the app's private autosave to your Google account if device backup is enabled — that is a
-  platform feature, controlled in your Android settings.</p>
+  <!-- 4 · INSTRUMENTS -->
+  <section class="panel" id="instruments">
+    <svg class="decor d-tr" viewBox="0 0 200 200" data-speed="0.12" aria-hidden="true"><use href="#s-ring"/></svg>
+    <div class="wrap">
+      <div class="split">
+        <div class="copy">
+          <span class="kicker" data-en="02 · Instruments" data-pl="02 · Instrumenty">02 · Instruments</span>
+          <h2 data-en="Six instruments, one keyboard" data-pl="Sześć instrumentów, jedna klawiatura">Six instruments, one keyboard</h2>
+          <p class="lede" data-en="Play the instruments from the on-screen keyboard, the audition bar or a MIDI controller, and print them to tape like any microphone take." data-pl="Graj wbudowanymi instrumentami z klawiatury ekranowej, paska odsłuchu albo kontrolera MIDI, i nagrywaj je na taśmę tak samo jak take z mikrofonu.">Play the instruments from the on-screen keyboard, the audition bar or a MIDI controller, and print them to tape like any microphone take.</p>
+          <ul class="cards">
+            <li class="card">
+              <span class="num">VA</span>
+              <h3 data-en="Virtual analog" data-pl="Wirtualny analog">Virtual analog</h3>
+              <p data-en="Two oscillators, sub and noise, amp and filter envelopes, LFO, portamento and a dozen presets." data-pl="Dwa oscylatory, sub i noise, obwiednie wzmocnienia i filtra, LFO, portamento i kilkanaście presetów.">Two oscillators, sub and noise, amp and filter envelopes, LFO, portamento and a dozen presets.</p>
+            </li>
+            <li class="card">
+              <span class="num">ACID</span>
+              <h3 data-en="TB-303 bass" data-pl="Bas w duchu TB-303">TB-303 bass</h3>
+              <p data-en="Saw or square, cutoff, resonance, envelope, decay, accent and slide. Squelch it." data-pl="Piła lub kwadrat, cutoff, rezonans, obwiednia, decay, akcent i slide. Wkręć squelch.">Saw or square, cutoff, resonance, envelope, decay, accent and slide. Squelch it.</p>
+            </li>
+            <li class="card">
+              <span class="num">DRUMS</span>
+              <h3 data-en="16 GM pads" data-pl="16 padów GM">16 GM pads</h3>
+              <p data-en="Cassette 808 packs, per-pad start, end, level, tuning and choke groups." data-pl="Paczki Cassette 808, a na każdym padzie start, koniec, poziom, strojenie i grupy choke.">Cassette 808 packs, per-pad start, end, level, tuning and choke groups.</p>
+            </li>
+            <li class="card">
+              <span class="num">FM · Pro</span>
+              <h3 data-en="DX7-style engine" data-pl="Silnik w stylu DX7">DX7-style engine</h3>
+              <p data-en="32-voice FM with Dexed and Synprez cartridges, or your own .syx files." data-pl="32-głosowy FM z kartridżami Dexed i Synprez albo własnymi plikami .syx.">32-voice FM with Dexed and Synprez cartridges, or your own .syx files.</p>
+            </li>
+            <li class="card">
+              <span class="num">SLICER · Pro</span>
+              <h3 data-en="Chop loops" data-pl="Cięcie pętli">Chop loops</h3>
+              <p data-en="Load a drum loop, slice it into equal parts or lazy chop, and play the slices from keys or pads." data-pl="Wczytaj pętlę perkusji, potnij ją na równe części lub na leniwo i graj cięcia z klawiszy albo padów.">Load a drum loop, slice it into equal parts or lazy chop, and play the slices from keys or pads.</p>
+            </li>
+            <li class="card">
+              <span class="num">SAMPLER · Pro</span>
+              <h3 data-en="Loops and grains" data-pl="Pętle i ziarna">Loops and grains</h3>
+              <p data-en="Loop or one-shot playback, or granular mode with density, size, position and spray, pitched by the keyboard." data-pl="Odtwarzanie zapętlone lub one-shot albo tryb granularny z gęstością, rozmiarem, pozycją i sprayem, wysokość z klawiatury.">Loop or one-shot playback, or granular mode with density, size, position and spray, pitched by the keyboard.</p>
+            </li>
+          </ul>
+          <p class="fine" data-en="On the keyboard: nine scales with in-scale highlighting, Zoom for two octaves, pitch bend, Chords (Pro) — seven degree pads with a 3×3 mood grid — and the Arpeggiator (Pro) with divisions, modes and a step sequencer." data-pl="Na klawiaturze: dziewięć skal z podświetleniem dźwięków należących do skali, Zoom na dwie oktawy, pitch bend, Chords (Pro) — siedem padów stopni z siatką nastroju 3×3 — oraz Arpeggiator (Pro) z podziałkami, trybami i sekwencerem krokowym.">On the keyboard: nine scales with in-scale highlighting, Zoom for two octaves, pitch bend, Chords (Pro) — seven degree pads with a 3×3 mood grid — and the Arpeggiator (Pro) with divisions, modes and a step sequencer.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="phone">
+              <img src="img/inst.png" alt="TapeLoop INST tab with FM engine, VA, ACID, DRUMS, SLICER and SAMPLER" data-en-alt="TapeLoop INST tab with FM engine, VA, ACID, DRUMS, SLICER and SAMPLER" data-pl-alt="Zakładka INST w TapeLoop z silnikiem FM, VA, ACID, DRUMS, SLICER i SAMPLER" width="1080" height="2340" loading="lazy">
+            </div>
+            <figcaption data-en="INST tab — FM, VA, ACID, DRUMS, SLICER, SAMPLER" data-pl="Zakładka INST — FM, VA, ACID, DRUMS, SLICER, SAMPLER">INST tab — FM, VA, ACID, DRUMS, SLICER, SAMPLER</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>3. Permissions and device access</h2>
-  <ul>
-    <li><strong>RECORD_AUDIO</strong> — microphone capture and monitoring. Audio is not captured unless you are in a recording flow.</li>
-    <li><strong>MODIFY_AUDIO_SETTINGS</strong> — audio routing while the app is playing or recording.</li>
-    <li><strong>USB host / MIDI</strong> (optional features) — communication with audio interfaces and MIDI controllers you attach and select.</li>
-    <li><strong>Document picker</strong> — reading and writing only the files you choose; the app does not request broad storage permission.</li>
-  </ul>
-  <p>The app does not request access to contacts, camera, precise location, call logs, SMS, photos or the
-  internet for its own data collection. Network access is used only for crash reporting and Google Play
-  billing.</p>
+  <!-- 5 · FX + AUTOMATION -->
+  <section class="panel" id="fx">
+    <svg class="decor d-wave" viewBox="0 0 600 120" preserveAspectRatio="none" data-speed="0.1" aria-hidden="true"><use href="#s-wave"/></svg>
+    <div class="wrap">
+      <div class="split rev">
+        <div class="copy">
+          <span class="kicker" data-en="03 · Master FX and automation" data-pl="03 · Efekty i automatyzacja">03 · Master FX and automation</span>
+          <h2 data-en="Nine effects on the mix bus, drawn onto the tape" data-pl="Dziewięć efektów na busie i linie na taśmie">Nine effects on the mix bus, drawn onto the tape</h2>
+          <p class="lede" data-en="A reorderable chain of nine master effects shapes the whole mix, and every MIX and FX knob can be recorded as an automation line on the tape." data-pl="Zmienna kolejność dziewięciu efektów master kształtuje cały miks, a każde pokrętło MIX i FX możesz nagrać jako linię automatyzacji na taśmie.">A reorderable chain of nine master effects shapes the whole mix, and every MIX and FX knob can be recorded as an automation line on the tape.</p>
+          <ul class="chips">
+            <li>Filter</li>
+            <li>Drive</li>
+            <li>Chorus</li>
+            <li>Delay</li>
+            <li>Reverb</li>
+            <li>Crusher</li>
+            <li>Compressor</li>
+            <li>Limiter</li>
+            <li>Vinyl sim</li>
+          </ul>
+          <ul class="list">
+            <li><strong data-en="REC + knob" data-pl="REC + pokrętło">REC + knob</strong><span data-en=" — roll the tape with REC on and move a knob: the movement is written as a line. A new pass overwrites its range." data-pl=" — przewiń taśmę z włączonym REC i poruszaj pokrętłem: ruch zapisuje się jako linia. Nowe przejście nadpisuje swój zakres."> — roll the tape with REC on and move a knob: the movement is written as a line. A new pass overwrites its range.</span></li>
+            <li><strong data-en="Graph view" data-pl="Wykres">Graph view</strong><span data-en=" — tap the reels in the OLED to switch the tape to the automation graph; pick parameters and pinch to zoom." data-pl=" — dotknij szpul kasety w pasku OLED, aby przełączyć taśmę na wykres automatyzacji; wybierz parametry i uszczypnij, aby powiększyć."> — tap the reels in the OLED to switch the tape to the automation graph; pick parameters and pinch to zoom.</span></li>
+            <li><strong data-en="Follows the tape" data-pl="Podąża za taśmą">Follows the tape</strong><span data-en=" — automation follows tape speed, loop wraps and varispeed, and returns to the knob value after playback." data-pl=" — automatyzacja podąża za prędkością taśmy, zawijaniem pętli i varispeedem, a po odtworzeniu wraca do wartości pokrętła."> — automation follows tape speed, loop wraps and varispeed, and returns to the knob value after playback.</span></li>
+          </ul>
+          <p class="fine" data-en="Each effect card has an on switch, a mix knob and ↑ / ↓ order arrows. Turning one on sets its mix to 50%; double-tap any knob to reset it." data-pl="Każda karta efektu ma przełącznik on, pokrętło mix i strzałki kolejności ↑ / ↓. Włączenie ustawia mix na 50%; podwójne dotknięcie pokrętła przywraca wartość domyślną.">Each effect card has an on switch, a mix knob and ↑ / ↓ order arrows. Turning one on sets its mix to 50%; double-tap any knob to reset it.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="phone">
+              <img src="img/fx.png" alt="TapeLoop FX tab with the master effect chain" data-en-alt="TapeLoop FX tab with the master effect chain" data-pl-alt="Zakładka FX w TapeLoop z łańcuchem efektów master" width="1080" height="2340" loading="lazy">
+            </div>
+            <figcaption data-en="FX tab — Drive, Chorus and the rest of the chain" data-pl="Zakładka FX — Drive, Chorus i reszta łańcucha">FX tab — Drive, Chorus and the rest of the chain</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone">
+              <img src="img/mix.png" alt="TapeLoop MIX tab with four faders, pan and FX send" data-en-alt="TapeLoop MIX tab with four faders, pan and FX send" data-pl-alt="Zakładka MIX w TapeLoop z czterema suwakami, panem i sendem efektów" width="1080" height="2340" loading="lazy">
+            </div>
+            <figcaption data-en="MIX tab — four channels, master and FX send" data-pl="Zakładka MIX — cztery kanały, master i send efektów">MIX tab — four channels, master and FX send</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>4. How we use the data</h2>
-  <ul>
-    <li>To record, play back, edit, mix and export your audio entirely on the device.</li>
-    <li>To save and restore your projects, autosave, presets, samples and MIDI control mappings.</li>
-    <li>To display live input levels and respond to MIDI notes and controller movements.</li>
-    <li>To diagnose crashes through Firebase Crashlytics.</li>
-    <li>To verify the optional one-time Pro purchase through Google Play and unlock Pro features.</li>
-  </ul>
-  <p>We do not use your data for advertising, profiling, behavioural analytics or automated decision-making.</p>
+  <!-- 6 · MIX, EDIT, EXPORT -->
+  <section class="panel" id="export">
+    <svg class="decor d-bl" viewBox="0 0 200 200" data-speed="0.13" aria-hidden="true"><use href="#s-ring"/></svg>
+    <div class="wrap">
+      <div class="split">
+        <div class="copy">
+          <span class="kicker" data-en="04 · Mix, edit, export" data-pl="04 · Miks, edycja, eksport">04 · Mix, edit, export</span>
+          <h2 data-en="From tape to WAV, without a computer" data-pl="Z taśmy do pliku WAV, bez komputera">From tape to WAV, without a computer</h2>
+          <ul class="cards">
+            <li class="card">
+              <span class="num">01</span>
+              <h3 data-en="Mixer" data-pl="Mikser">Mixer</h3>
+              <p data-en="Four channel faders with pan, FX send, solo and mute, plus master volume and pan applied after the master effects." data-pl="Cztery suwaki kanałów z panem, sendem efektów, solo i mute oraz volume i pan master stosowane po efektach master.">Four channel faders with pan, FX send, solo and mute, plus master volume and pan applied after the master effects.</p>
+            </li>
+            <li class="card">
+              <span class="num">02</span>
+              <h3 data-en="Edit" data-pl="Edycja">Edit</h3>
+              <p data-en="Copy, paste, erase, remove, normalize, make mono and snap to grid, with one undo step for every edit." data-pl="Kopiuj, wklej, wyczyść, usuń, normalizuj, zrób mono i przyciągaj do siatki, z jednym krokiem cofnięcia na każdą operację.">Copy, paste, erase, remove, normalize, make mono and snap to grid, with one undo step for every edit.</p>
+            </li>
+            <li class="card">
+              <span class="num">03</span>
+              <h3 data-en="Bounce and tape speed" data-pl="Bounce i prędkość taśmy">Bounce and tape speed</h3>
+              <p data-en="Bounce self, down or all, optionally through the mixer and master FX with Bake FX. Pro adds 0.5×–1.5× tape speed with pitch following speed." data-pl="Bounce self, down lub all, opcjonalnie przez miks i efekty master z Bake FX. Pro dodaje prędkość taśmy 0,5×–1,5× z wysokością dźwięku idącą za prędkością.">Bounce self, down or all, optionally through the mixer and master FX with Bake FX. Pro adds 0.5×–1.5× tape speed with pitch following speed.</p>
+            </li>
+            <li class="card">
+              <span class="num">04</span>
+              <h3 data-en="Export and MIDI" data-pl="Eksport i MIDI">Export and MIDI</h3>
+              <p data-en="Export mix WAV with master FX to Music/4track, or four separate track WAVs on Pro. Exports run in the background; MIDI input and MIDI Learn (Pro) bind your controller's knobs to the app." data-pl="Eksport miksu WAV z efektami master do Music/4track albo cztery osobne pliki śladów w Pro. Eksport działa w tle; wejście MIDI i MIDI Learn (Pro) wiążą pokrętła kontrolera z aplikacją.">Export mix WAV with master FX to Music/4track, or four separate track WAVs on Pro. Exports run in the background; MIDI input and MIDI Learn (Pro) bind your controller's knobs to the app.</p>
+            </li>
+          </ul>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <div class="phone">
+              <img src="img/edit.png" alt="TapeLoop EDIT tab with metronome, editing and bounce" data-en-alt="TapeLoop EDIT tab with metronome, editing and bounce" data-pl-alt="Zakładka EDIT w TapeLoop z metronomem, edycją i bounce" width="1080" height="2340" loading="lazy">
+            </div>
+            <figcaption data-en="EDIT tab — metronome, editing and bounce" data-pl="Zakładka EDIT — metronom, edycja i bounce">EDIT tab — metronome, editing and bounce</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone">
+              <img src="img/opt.png" alt="TapeLoop OPT tab with projects, export and MIDI" data-en-alt="TapeLoop OPT tab with projects, export and MIDI" data-pl-alt="Zakładka OPT w TapeLoop z projektami, eksportem i MIDI" width="1080" height="2340" loading="lazy">
+            </div>
+            <figcaption data-en="OPT tab — projects, export and MIDI" data-pl="Zakładka OPT — projekty, eksport i MIDI">OPT tab — projects, export and MIDI</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>5. Who receives data</h2>
-  <p>We do not sell data and we do not share your recordings or projects with anyone. The only third-party
-  recipients are:</p>
-  <table>
-    <thead><tr><th>Recipient</th><th>Purpose</th><th>Data involved</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>Google LLC — Firebase Crashlytics</td>
-        <td>Crash diagnostics and bug fixing.</td>
-        <td>Crash reports containing a stack trace, app version, device model, Android version, language/locale and crash time. We do not attach your audio, lyrics, chords or project files, and we do not set user IDs or custom crash keys.</td>
-      </tr>
-      <tr>
-        <td>Google LLC — Google Play Billing</td>
-        <td>Selling and restoring the optional Pro unlock.</td>
-        <td>Purchase status, product ID (<code>pro</code>), purchase token and acknowledgement result. Google Play handles payment methods and billing details; the app never receives your card number.</td>
-      </tr>
-    </tbody>
-  </table>
-  <p>Google processes such data under its own terms:
-  <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and
-  <a href="https://firebase.google.com/support/privacy">Firebase data handling</a>.
-  No other companies, advertisers, analytics providers or data brokers receive data from TapeLoop.</p>
+  <!-- 7 · PRO -->
+  <section class="panel center" id="pro">
+    <svg class="decor d-tr" viewBox="0 0 200 200" data-speed="0.12" aria-hidden="true"><use href="#s-ring"/></svg>
+    <div class="wrap">
+      <div class="copy pro">
+        <span class="kicker" data-en="05 · Pro" data-pl="05 · Pro">05 · Pro</span>
+        <h2 data-en="One purchase, the whole studio unlocked" data-pl="Jeden zakup, całe studio odblokowane">One purchase, the whole studio unlocked</h2>
+        <p class="lede" data-en="The free app is a complete four-track recorder with VA, ACID, DRUMS, nine master effects, automation and mix export. Pro is a single, optional, one-time purchase." data-pl="Darmowa aplikacja to pełny czterośladowy magnetofon z VA, ACID, DRUMS, dziewięcioma efektami master, automatyzacją i eksportem miksu. Pro to jeden opcjonalny, jednorazowy zakup.">The free app is a complete four-track recorder with VA, ACID, DRUMS, nine master effects, automation and mix export. Pro is a single, optional, one-time purchase.</p>
+        <ul class="pro-grid">
+          <li data-en="Export 4 tracks" data-pl="Eksport 4 śladów">Export 4 tracks</li>
+          <li data-en="MIDI input and MIDI Learn" data-pl="Wejście MIDI i MIDI Learn">MIDI input and MIDI Learn</li>
+          <li data-en="FM instrument" data-pl="Instrument FM">FM instrument</li>
+          <li data-en="Chords on the keyboard" data-pl="Chords na klawiaturze">Chords on the keyboard</li>
+          <li data-en="SLICER instrument" data-pl="Instrument SLICER">SLICER instrument</li>
+          <li data-en="SAMPLER instrument" data-pl="Instrument SAMPLER">SAMPLER instrument</li>
+          <li data-en="Arpeggiator" data-pl="Arpeggiator">Arpeggiator</li>
+          <li data-en="Tape speed" data-pl="Prędkość taśmy">Tape speed</li>
+        </ul>
+        <p class="fine" style="margin-bottom: 26px"
+          data-en="Bought through Google Play, and Restore brings it back on a new device. Without Pro, saved Pro settings stay in the project but are bypassed."
+          data-pl="Zakup obsługuje Google Play, a Restore przywraca go na nowym urządzeniu. Bez Pro zapisane ustawienia Pro zostają w projekcie, ale są pomijane.">Bought through Google Play, and Restore brings it back on a new device. Without Pro, saved Pro settings stay in the project but are bypassed.</p>
+        <div class="cta-row">
+          <a class="play" href="https://play.google.com/store/apps/details?id=pl.pbochenski.track4" target="_blank" rel="noopener">
+            <img src="img/google-play-badge-en.png" data-en-src="img/google-play-badge-en.png" data-pl-src="img/google-play-badge-pl.png" alt="Get it on Google Play" data-en-alt="Get it on Google Play" data-pl-alt="Pobierz z Google Play" width="646" height="250" loading="lazy">
+          </a>
+          <a class="btn" href="manual.html">
+            <span data-en="Full manual" data-pl="Pełna instrukcja">Full manual</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <h2>6. Data we do not collect</h2>
-  <ul>
-    <li>No account, name, email address or password inside the app (your contact email is only used if you write to us about privacy).</li>
-    <li>No precise or approximate location, contacts, call logs, SMS, photos, camera or browsing history.</li>
-    <li>No advertising ID, no cross-app tracking, no behavioural analytics, no cookies in the app.</li>
-    <li>No voice uploads, no speech-to-text service, no cloud backup operated by us.</li>
-    <li>No personal or sensitive data is required to use the basic recorder.</li>
-  </ul>
-
-  <h2>7. Retention and deletion</h2>
-  <ul>
-    <li>Projects, recordings, samples and settings stay on your device until you delete them or uninstall the app.</li>
-    <li>The autosave is overwritten as you work and is deleted when you clear the app's data or uninstall it.</li>
-    <li>Crash reports are retained by Google in accordance with
-      <a href="https://firebase.google.com/support/privacy">Google's retention practices</a>; we use them only to fix crashes.</li>
-    <li>Purchase records are retained by Google Play under its own policies.</li>
-  </ul>
-  <p>To remove local data, delete the projects/files you created, clear TapeLoop's app data in Android
-  settings, or uninstall the app. For crash-report data, contact us using the address below.</p>
-
-  <h2>8. Your choices and rights</h2>
-  <ul>
-    <li>You choose when to grant or revoke microphone access in Android settings.</li>
-    <li>You choose which files the app can read and write through the system picker.</li>
-    <li>You control all project data directly on your device — there is no account to delete.</li>
-    <li>Depending on your country, you may have rights to access, correct, delete, restrict or object to processing of personal data, and to data portability. Send requests to <a href="mailto:pawel.bochenski@gmail.com">pawel.bochenski@gmail.com</a>.</li>
-  </ul>
-
-  <h2>9. Children</h2>
-  <p>TapeLoop is a music production tool and is not directed to children under 13 (or under 16 in the
-  EEA/UK). We do not knowingly collect personal data from children. If you believe a child has provided
-  personal data, contact us and we will address it.</p>
-
-  <h2>10. Security</h2>
-  <p>Your projects are stored in the app's private directory or in a location you select. TapeLoop does
-  not add its own encryption to project files, so protect your device with a screen lock and take care
-  when sharing exported files or sample packs. Data sent to Google is transported over HTTPS.</p>
-
-  <h2>11. Changes to this policy</h2>
-  <p>We may update this policy when the app or our practices change. The current version, with its
-  effective date, is always available at this public URL. Material changes will be reflected here.</p>
-
-  <h2>12. Contact</h2>
-  <p>Developer: pbochenski<br>
-  Privacy contact: <a href="mailto:pawel.bochenski@gmail.com">pawel.bochenski@gmail.com</a></p>
-</article>
-
-<article id="pl">
-<h1>Polityka prywatności</h1>
-  <p class="meta"><strong>Aplikacja:</strong> TapeLoop (pakiet Android <code>pl.pbochenski.track4</code>)<br>
-  <strong>Deweloper:</strong> pbochenski<br>
-  <strong>Data wejścia w życie:</strong> 23 listopada 2026 r.</p>
-
-  <p>Niniejsza polityka wyjaśnia, jak rejestrator wielośladowy i stacja muzyczna TapeLoop traktuje Twoje
-  dane. TapeLoop został zaprojektowany do pracy offline: nagrania, projekty, teksty piosenek, akordy,
-  sample i ustawienia MIDI pozostają na Twoim urządzeniu. Nie prowadzimy serwera dla projektów i nie
-  wysyłamy Twoich nagrań. Polityka nie obejmuje przetwarzania danych przez Google w związku z korzystaniem
-  z Google Play.</p>
-
-  <div class="note"><strong>Krótko mówiąc:</strong> brak konta, reklam, śledzenia i sprzedaży danych.
-  Dźwięk jest przetwarzany lokalnie. Jedynymi danymi wysyłanymi poza urządzenie jest raport o awarii
-  do Google Firebase Crashlytics oraz informacje o zakupie obsługiwane przez Google Play w przypadku
-  zakupu wersji Pro.</div>
-
-  <h2>1. W skrócie</h2>
-  <table>
-    <thead><tr><th>Dane lub dostęp</th><th>Co się z nimi dzieje</th></tr></thead>
-    <tbody>
-      <tr><td>Nagrania</td><td>Rejestrowane z mikrofonu dopiero po naciśnięciu przycisku nagrywania. Przetwarzane na urządzeniu i zapisywane w projekcie. Nie są wysyłane ani do nas, ani do chmury.</td></tr>
-      <tr><td>Teksty piosenek, akordy i ustawienia projektu</td><td>Wpisane lub zmienione przez Ciebie, zapisywane lokalnie w projekcie oraz w prywatnym autosave aplikacji. Nie są wysyłane.</td></tr>
-      <tr><td>Sample, pliki WAV, presety i mapy MIDI</td><td>Importowane przez Ciebie przez selektor plików Androida i przechowywane na urządzeniu lub w pliku projektu. Nie są wysyłane.</td></tr>
-      <tr><td>Mikrofon</td><td>Używany wyłącznie do nagrywania i podglądu poziomu sygnału na żywo. Nagrywanie rozpoczyna się tylko wtedy, gdy je uruchomisz; po przejściu aplikacji w tło przechwytywanie jest zatrzymywane.</td></tr>
-      <tr><td>Pliki na urządzeniu</td><td>Dostęp wyłącznie przez systemowy selektor dokumentów, do plików, które sam wybierzesz do otwarcia lub zapisu. Aplikacja nie ma szerokiego dostępu do pamięci.</td></tr>
-      <tr><td>Urządzenia USB audio i MIDI</td><td>Używane tylko wtedy, gdy podłączysz i wybierzesz urządzenie, do odtwarzania lub sterowania nutami. Nazwy urządzeń są zachowywane lokalnie w ustawieniach.</td></tr>
-      <tr><td>Raporty o awariach</td><td>Wysyłane do Google Firebase Crashlytics w razie awarii aplikacji, aby pomóc nam naprawiać błędy.</td></tr>
-      <tr><td>Zakup Pro</td><td>W całości obsługiwany przez Google Play. Aplikacja otrzymuje wyłącznie status uprawnienia oraz token zakupu potrzebny do odblokowania wersji Pro.</td></tr>
-      <tr><td>Konta, identyfikator reklamowy, lokalizacja</td><td>Nie są zbierane. Aplikacja nie ma logowania ani SDK reklamowego.</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Dane przechowywane na urządzeniu</h2>
-  <p>TapeLoop przechowuje lokalnie następujące dane:</p>
-  <ul>
-    <li>Nagrane take'y, stan taśmy oraz wyeksportowane miksy WAV.</li>
-    <li>Pliki projektów (pakiety ZIP <code>.4track</code>), pliki konfiguracji MIDI (<code>.json</code>) oraz presety VA (<code>.json</code>).</li>
-    <li>Paczki sampli i pojedyncze pliki WAV importowane do perkusji, slicera i samplera.</li>
-    <li>Teksty piosenek i akordy, nazwę projektu, BPM oraz ustawienia miksera, efektów i instrumentów.</li>
-    <li>Ostatnio wybrane urządzenie MIDI oraz przypisania pokręteł do kontrolerów MIDI.</li>
-    <li>Ukrytą kopię bieżącej sesji <code>_autosave</code> w prywatnej pamięci aplikacji, dzięki której praca przetrwa ponowne uruchomienie procesu.</li>
-  </ul>
-  <p>Projekty użytkownika są zapisywane w wybranej przez Ciebie lokalizacji za pomocą selektora dokumentów
-  Androida. Autosave znajduje się w prywatnym katalogu aplikacji. TapeLoop nie ma własnej pamięci w chmurze
-  dla projektów. Funkcja kopii zapasowej Androida może — jeśli jest włączona w ustawieniach urządzenia —
-  skopiować prywatny autosave na Twoje konto Google. To mechanizm systemowy, którym zarządzasz w ustawieniach
-  Androida.</p>
-
-  <h2>3. Uprawnienia i dostęp do urządzenia</h2>
-  <ul>
-    <li><strong>RECORD_AUDIO</strong> — przechwytywanie i monitoring mikrofonu. Dźwięk nie jest rejestrowany poza procesem nagrywania.</li>
-    <li><strong>MODIFY_AUDIO_SETTINGS</strong> — ustawienia tras audio podczas odtwarzania i nagrywania.</li>
-    <li><strong>USB host / MIDI</strong> (funkcje opcjonalne) — komunikacja z interfejsami audio i kontrolerami MIDI, które podłączysz i wybierzesz.</li>
-    <li><strong>Selektor dokumentów</strong> — odczyt i zapis wyłącznie wskazanych przez Ciebie plików; aplikacja nie prosi o szerokie uprawnienia do pamięci.</li>
-  </ul>
-  <p>Aplikacja nie prosi o dostęp do kontaktów, aparatu, dokładnej lokalizacji, logów połączeń, SMS-ów,
-  zdjęć ani historii przeglądania. Dostęp do sieci jest wykorzystywany wyłącznie do raportowania awarii
-  oraz rozliczeń Google Play.</p>
-
-  <h2>4. Jak wykorzystujemy dane</h2>
-  <ul>
-    <li>Do rejestrowania, odtwarzania, edycji, miksowania i eksportu dźwięku w całości na urządzeniu.</li>
-    <li>Do zapisywania i przywracania projektów, autosave, presetów, sampli i przypisań kontrolerów MIDI.</li>
-    <li>Do wyświetlania bieżącego poziomu sygnału oraz reagowania na nuty i ruchy pokręteł z kontrolera MIDI.</li>
-    <li>Do diagnozowania awarii za pomocą Firebase Crashlytics.</li>
-    <li>Do weryfikacji opcjonalnego jednorazowego zakupu Pro przez Google Play i odblokowania funkcji Pro.</li>
-  </ul>
-  <p>Nie wykorzystujemy danych do reklam, profilowania, analityki behawioralnej ani automatycznego
-  podejmowania decyzji.</p>
-
-  <h2>5. Komu udostępniamy dane</h2>
-  <p>Nie sprzedajemy danych i nie udostępniamy nikomu Twoich nagrań ani projektów. Jedynymi podmiotami
-  zewnętrznymi otrzymującymi dane są:</p>
-  <table>
-    <thead><tr><th>Odbiorca</th><th>Cel</th><th>Dane</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>Google LLC — Firebase Crashlytics</td>
-        <td>Diagnozowanie awarii i naprawianie błędów.</td>
-        <td>Raporty o awariach zawierające ślad stosu, wersję aplikacji, model urządzenia, wersję Androida, język/lokalizację i czas awarii. Nie dołączamy dźwięku, tekstów, akordów ani plików projektów i nie ustawiamy identyfikatorów użytkownika ani niestandardowych kluczy awarii.</td>
-      </tr>
-      <tr>
-        <td>Google LLC — Google Play Billing</td>
-        <td>Sprzedaż i przywracanie opcjonalnego odblokowania Pro.</td>
-        <td>Status zakupu, identyfikator produktu (<code>pro</code>), token zakupu i wynik potwierdzenia. Google Play obsługuje metody płatności i dane rozliczeniowe; aplikacja nigdy nie otrzymuje numeru karty.</td>
-      </tr>
-    </tbody>
-  </table>
-  <p>Google przetwarza te dane na własnych zasadach:
-  <a href="https://policies.google.com/privacy">Polityka prywatności Google</a> oraz
-  <a href="https://firebase.google.com/support/privacy">przetwarzanie danych w Firebase</a>.
-  Żadne inne firmy, reklamodawcy, dostawcy analityki ani brokerzy danych nie otrzymują danych z TapeLoop.</p>
-
-  <h2>6. Danych, których nie zbieramy</h2>
-  <ul>
-    <li>Konta, imienia, adresu e-mail ani hasła w aplikacji (adres kontaktowy służy wyłącznie do odpowiedzi na Twoje zapytania o prywatność).</li>
-    <li>Dokładnej ani przybliżonej lokalizacji, kontaktów, logów połączeń, SMS-ów, zdjęć, aparatu ani historii przeglądania.</li>
-    <li>Identyfikatora reklamowego, śledzenia między aplikacjami, analityki behawioralnej ani plików cookie w aplikacji.</li>
-    <li>Przesyłania głosu, usług zamiany mowy na tekst ani kopii zapasowej w chmurze prowadzonej przez nas.</li>
-    <li>Danych osobowych ani szczególnej kategorii danych wymaganych do korzystania z podstawowego rejestratora.</li>
-  </ul>
-
-  <h2>7. Przechowywanie i usuwanie danych</h2>
-  <ul>
-    <li>Projekty, nagrania, sample i ustawienia pozostają na urządzeniu do momentu ich usunięcia lub odinstalowania aplikacji.</li>
-    <li>Autosave jest nadpisywany w trakcie pracy i usuwany po wyczyszczeniu danych aplikacji lub jej odinstalowaniu.</li>
-    <li>Raporty o awariach są przechowywane przez Google zgodnie z
-      <a href="https://firebase.google.com/support/privacy">zasadami retencji Google</a>; wykorzystujemy je wyłącznie do naprawy awarii.</li>
-    <li>Ewidencja zakupów jest przechowywana przez Google Play na jego własnych zasadach.</li>
-  </ul>
-  <p>Aby usunąć dane lokalne, usuń utworzone projekty i pliki, wyczyść dane TapeLoop w ustawieniach
-  Androida lub odinstaluj aplikację. W przypadku danych z raportów awarii napisz na adres podany poniżej.</p>
-
-  <h2>8. Twoje wybory i prawa</h2>
-  <ul>
-    <li>Sam decydujesz, kiedy przyznać lub cofnąć dostęp do mikrofonu w ustawieniach Androida.</li>
-    <li>Sam wybierasz pliki, do których aplikacja ma dostęp, za pomocą systemowego selektora.</li>
-    <li>Wszystkimi danymi projektów zarządzasz bezpośrednio na urządzeniu — nie ma konta, które trzeba usuwać.</li>
-    <li>W zależności od kraju możesz mieć prawo dostępu, sprostowania, usunięcia, ograniczenia lub wniesienia sprzeciwu wobec przetwarzania danych oraz prawo do przenoszenia danych. Zapytania kieruj na adres <a href="mailto:pawel.bochenski@gmail.com">pawel.bochenski@gmail.com</a>.</li>
-  </ul>
-
-  <h2>9. Dzieci</h2>
-  <p>TapeLoop to narzędzie do tworzenia muzyki i nie jest skierowane do dzieci poniżej 13. roku życia
-  (lub 16. roku życia w EEA/Wielkiej Brytanii). Nie zbieramy świadomie danych osobowych od dzieci. Jeśli
-  uważasz, że dziecko przekazało dane osobowe, napisz do nas, a rozwiążemy tę sytuację.</p>
-
-  <h2>10. Bezpieczeństwo</h2>
-  <p>Projekty są przechowywane w prywatnym katalogu aplikacji lub w wybranej przez Ciebie lokalizacji.
-  TapeLoop nie szyfruje sam plików projektów, dlatego zabezpiecz urządzenie blokadą ekranu i zachowaj
-  ostrożność przy udostępnianiu wyeksportowanych plików i paczek sampli. Dane wysyłane do Google są
-  przesyłane przez HTTPS.</p>
-
-  <h2>11. Zmiany polityki</h2>
-  <p>Możemy zaktualizować tę politykę, gdy zmieni się aplikacja lub nasze praktyki. Aktualna wersja
-  wraz z datą wejścia w życie jest zawsze dostępna pod tym publicznym adresem URL. Istotne zmiany zostaną
-  tutaj uwzględnione.</p>
-
-  <h2>12. Kontakt</h2>
-  <p>Deweloper: pbochenski<br>
-  Kontakt w sprawach prywatności: <a href="mailto:pawel.bochenski@gmail.com">pawel.bochenski@gmail.com</a></p>
-</article>
 </main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <div class="foot-title">TapeLoop</div>
+      <p class="fine" data-en="Four-track tape loop studio for Android · pl.pbochenski.track4" data-pl="Czterośladowy magnetofon pętlowy na Androida · pl.pbochenski.track4">Four-track tape loop studio for Android · pl.pbochenski.track4</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="manual.html" data-en="User manual" data-pl="Instrukcja obsługi">User manual</a></li>
+      <li><a href="privacy.html" data-en="Privacy policy" data-pl="Polityka prywatności">Privacy policy</a></li>
+      <li><a href="en.html">Privacy (English)</a></li>
+      <li><a href="pl.html">Prywatność (Polski)</a></li>
+      <li><a href="https://github.com/pbochenski/tapeloop/issues">Issues</a></li>
+      <li><a href="mailto:pawel.bochenski@gmail.com">pawel.bochenski@gmail.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var html = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LANG_KEY = 'tapeloop-lang';
+
+  /* ---------- language switch: English by default, Polish on demand ---------- */
+  function applyLang(lang) {
+    if (lang !== 'pl') lang = 'en';
+    html.lang = lang;
+    var nodes = document.querySelectorAll('[data-en]');
+    for (var i = 0; i < nodes.length; i++) {
+      var v = nodes[i].dataset[lang];
+      if (v !== undefined) nodes[i].textContent = v;
+    }
+    nodes = document.querySelectorAll('[data-en-alt]');
+    for (var j = 0; j < nodes.length; j++) {
+      var a = nodes[j].dataset[lang + 'Alt'];
+      if (a !== undefined) nodes[j].alt = a;
+    }
+    nodes = document.querySelectorAll('[data-en-src]');
+    for (var k = 0; k < nodes.length; k++) {
+      var s = nodes[k].dataset[lang + 'Src'];
+      if (s !== undefined) nodes[k].src = s;
+    }
+    nodes = document.querySelectorAll('[data-en-aria]');
+    for (var m = 0; m < nodes.length; m++) {
+      var ar = nodes[m].dataset[lang + 'Aria'];
+      if (ar !== undefined) nodes[m].setAttribute('aria-label', ar);
+    }
+    nodes = document.querySelectorAll('[data-lang-btn]');
+    for (var n = 0; n < nodes.length; n++) {
+      nodes[n].setAttribute('aria-pressed', String(nodes[n].dataset.langBtn === lang));
+    }
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  }
+
+  var saved = 'en';
+  try { saved = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) {}
+  applyLang(saved);
+
+  var langButtons = document.querySelectorAll('[data-lang-btn]');
+  for (var b = 0; b < langButtons.length; b++) {
+    langButtons[b].addEventListener('click', function () {
+      applyLang(this.dataset.langBtn);
+    });
+  }
+
+  /* ---------- tape waveform in the background ---------- */
+  var tapeMove = document.getElementById('tapeMove');
+  var DRIFT = 0.14;
+
+  function buildTape() {
+    if (!tapeMove) return;
+    var docH = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+    var need = window.innerWidth + (docH - window.innerHeight) * DRIFT;
+    var barW = 4, gap = 2;
+    var count = Math.ceil(need / (barW + gap)) + 6;
+    var seed = 1234567;
+    function rnd() {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    }
+    var frag = document.createDocumentFragment();
+    for (var l = 0; l < 4; l++) {
+      var lane = document.createElement('div');
+      lane.className = 'lane';
+      for (var i = 0; i < count; i++) {
+        var bar = document.createElement('i');
+        var phase = (i + l * 23) / 26;
+        var env = Math.pow(Math.max(0, Math.sin(phase)), 1.6);
+        var h = 0.06 + env * (0.35 + rnd() * 0.65);
+        bar.style.height = (h * 100).toFixed(1) + '%';
+        lane.appendChild(bar);
+      }
+      frag.appendChild(lane);
+    }
+    tapeMove.innerHTML = '';
+    tapeMove.appendChild(frag);
+  }
+
+  /* ---------- parallax ---------- */
+  var bgEls = Array.prototype.slice.call(document.querySelectorAll('.bg [data-speed], .bg [data-rot]'));
+  var panelEls = Array.prototype.slice.call(document.querySelectorAll('.panel [data-speed]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var dots = Array.prototype.slice.call(document.querySelectorAll('.dots a'));
+  var ticking = false;
+
+  function update() {
+    ticking = false;
+    var y = window.pageYOffset || window.scrollY || 0;
+    var vh = window.innerHeight;
+
+    if (!reduce) {
+      for (var i = 0; i < bgEls.length; i++) {
+        var el = bgEls[i];
+        var sp = parseFloat(el.dataset.speed || '0');
+        var rot = parseFloat(el.dataset.rot || '0');
+        var parts = [];
+        if (sp) parts.push('translate3d(0,' + (-y * sp).toFixed(1) + 'px,0)');
+        if (rot) parts.push('rotate(' + (y * rot).toFixed(2) + 'deg)');
+        el.style.transform = parts.join(' ');
+      }
+      for (var j = 0; j < panelEls.length; j++) {
+        var d = panelEls[j];
+        var sec = d.closest('.panel');
+        if (!sec) continue;
+        var rect = sec.getBoundingClientRect();
+        var off = rect.top + rect.height / 2 - vh / 2;
+        var s = parseFloat(d.dataset.speed || '0');
+        d.style.transform = 'translate3d(0,' + (-off * s).toFixed(1) + 'px,0)';
+      }
+      if (tapeMove) {
+        tapeMove.style.transform = 'translate3d(' + (-y * DRIFT).toFixed(1) + 'px,0,0)';
+      }
+    }
+
+    var active = 0;
+    for (var p = 0; p < panels.length; p++) {
+      if (panels[p].getBoundingClientRect().top <= vh * 0.5) active = p;
+    }
+    for (var q = 0; q < dots.length; q++) {
+      dots[q].classList.toggle('on', q === active);
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+
+  var resizeTimer = 0;
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      buildTape();
+      onScroll();
+    }, 160);
+  });
+
+  buildTape();
+  update();
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>User Manual / Instrukcja obsługi — TapeLoop</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #f5f6f8; color: #1b1f24;
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+    h2 { font-size: 20px; margin: 32px 0 10px; padding-top: 12px; border-top: 1px solid #dfe3e8; }
+    h3 { font-size: 17px; margin: 22px 0 8px; }
+    p, li { margin: 8px 0; }
+    .meta { color: #57606a; font-size: 14px; margin-bottom: 24px; }
+    .note { background: #eef4ff; border-left: 4px solid #3867d6; padding: 12px 16px; margin: 20px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; border: 1px solid #dfe3e8; padding: 9px 11px; }
+    th { background: #eceff3; }
+    a { color: #2457b8; }
+    code { background: #eceff3; padding: 1px 4px; border-radius: 3px; font-size: 14px; }
+    .lang-nav { font-size: 14px; margin-bottom: 12px; }
+    .links { list-style: none; padding: 0; margin: 0 0 20px;
+      display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .links a { font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+  <p class="lang-nav"><a href="index.html">TapeLoop</a> · <a href="#en">English</a> · <a href="#pl">Polski</a></p>
+  <ul class="links">
+    <li><a href="privacy.html">Privacy Policy / Polityka prywatności</a></li>
+    <li><a href="en.html">Privacy Policy (English)</a></li>
+    <li><a href="pl.html">Polityka prywatności (Polski)</a></li>
+    <li><a href="https://github.com/pbochenski/tapeloop/issues">Issues</a></li>
+  </ul>
+  <p class="note">This page contains the full user manual in both English and Polish. The
+  <a href="privacy.html">privacy policy</a> is on its own page.</p>
+
+<article id="en">
+<h1>TapeLoop User Manual</h1>
+  <p class="meta"><strong>App:</strong> TapeLoop (Android package <code>pl.pbochenski.track4</code>)<br>
+  <strong>Developer:</strong> pbochenski</p>
+
+  <p>TapeLoop is a four-track tape recorder and music workstation for Android. Record the microphone
+  or another app's audio, play the built-in instruments onto tape, edit and loop takes, shape the mix
+  with master effects, automate knobs and export WAV files. Everything runs on your device offline;
+  projects are plain <code>.4track</code> files saved wherever you choose. Some features belong to the
+  optional one-time Pro unlock.</p>
+
+  <div class="note"><strong>Quick start:</strong>
+  <ol>
+    <li>Tap one of the four waveform rows to arm a track (<code>● ARM</code>).</li>
+    <li>Pick your source: the <code>MIC</code> tab records the microphone; every other tab records the active instrument.</li>
+    <li>Press <code>●</code> (<code>REC</code>, replace) or <code>OVR</code> (overdub) and play; press <code>■</code> (stop) or <code>▶</code> when done.</li>
+    <li>Drag across a waveform to make a selection; the selection is also the loop.</li>
+    <li>Open <code>OPT</code> → <code>Save as</code> to keep the project, or <code>Export</code> to write WAV files.</li>
+  </ol></div>
+
+  <h2>1. The screen and the tape</h2>
+  <ul>
+    <li><strong>OLED strip</strong> — transport state (<code>STOP</code>, <code>PLAY</code>, <code>REC</code>, <code>REC-O</code>, <code>WAIT</code>), tape position, tempo in BPM, the four track rows, the reels and the tape view toggle.</li>
+    <li><strong>Reels</strong> (cassette button) — tap to switch between waveforms and the automation graph.</li>
+    <li><strong>Chevron</strong> — collapses or expands the four track rows (tablets start with the full tape visible).</li>
+    <li><strong>Track rows</strong> — each track's waveform with a beat/bar grid, the playhead in the centre, the arm marker <code>● ARM</code> and a live red waveform while recording.</li>
+    <li><strong>Scrub bar</strong> — drag to move the playhead; it follows the <code>Snap to grid</code> setting.</li>
+  </ul>
+  <table>
+    <thead><tr><th>Gesture on a track row</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Tap</td><td>Arms that track for recording.</td></tr>
+      <tr><td>Drag left or right</td><td>Makes a selection; the selection becomes the active loop (pink region).</td></tr>
+      <tr><td>Double-tap inside the selection</td><td>Clears the selection and loop.</td></tr>
+      <tr><td>Double-tap outside the selection</td><td>Arms the track.</td></tr>
+      <tr><td>Pinch</td><td>Zooms the timeline around the playhead.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Transport</h2>
+  <table>
+    <thead><tr><th>Button</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>⏮</code></td><td>Jumps to the loop start when a loop is set, else to the selection start, else to the beginning of the tape.</td></tr>
+      <tr><td><code>▶</code></td><td>Plays. Pressed during recording, it punches out of <code>REC</code> and finishes the take.</td></tr>
+      <tr><td><code>●</code> (<code>REC</code>)</td><td>Records in replace mode on the armed track.</td></tr>
+      <tr><td><code>OVR</code></td><td>Records in overdub mode on the armed track.</td></tr>
+      <tr><td><code>■</code></td><td>Stops. Pressing <code>■</code> again on a stopped transport silences every sound and FX tail.</td></tr>
+      <tr><td><code>UNDO</code></td><td>Undoes the last take, edit, bounce or automation change.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Recording</h2>
+  <ul>
+    <li>Recording goes to the armed track. Tap a waveform row to arm it; the arm marker shows <code>● ARM</code>.</li>
+    <li>The open tab chooses the source: <code>MIC</code> records the microphone; any other tab records the active instrument.</li>
+    <li><code>REC</code> (replace) writes a new take over existing audio. Silence does not punch: quiet passages leave what the tape already holds. <code>OVR</code> (overdub) mixes the new take on top of the existing audio.</li>
+    <li>With a selection/loop active, recording starts at the loop start and wraps at the loop end. Build a loop in passes: <code>OVR</code> adds each pass, <code>REC</code> replaces.</li>
+    <li><code>REC WAIT</code> (in <code>EDIT</code>) arms the take; recording starts when the input crosses the <code>rec threshold</code> set in <code>MIC</code>. <code>Count-in 1 bar</code> (in <code>EDIT</code>, with the <code>ON REC</code> metronome) plays one bar before recording.</li>
+    <li><code>UNDO</code> during recording first stops the take, then rolls it back. There is one undo step per take or operation.</li>
+  </ul>
+
+  <h2>4. MIC tab</h2>
+  <ul>
+    <li><code>input gain</code> — microphone gain, 0–400% (100% is unity, 400% is +12 dB). The vertical meter beside it shows the live input level.</li>
+    <li><code>rec threshold</code> — the level at which <code>REC WAIT</code> starts a take (-60 to -6 dBFS).</li>
+    <li><code>Monitor ON/OFF</code> — monitors the microphone through the output while recording. Use headphones; speakers can feed back.</li>
+    <li><code>Record system audio</code> — records what other apps play. Android asks for screen-recording consent; a foreground notification carries <code>Stop</code>, and the take keeps running while another app is on screen. Tapping the button again stops the capture. The microphone steps aside while system audio runs and comes back when it ends.</li>
+    <li><code>Lyrics / Chords</code> — a plain text area for lyrics or chord notes; tap <code>Done</code> to leave it. It is saved in the project.</li>
+    <li>When TapeLoop goes to the background without system audio capture, the microphone stops and the session is autosaved.</li>
+  </ul>
+
+  <h2>5. KEYS tab</h2>
+  <ul>
+    <li>On-screen keyboard in the selected octave (<code>C</code> to <code>F</code> of the next octave; <code>Zoom</code> shows two full octaves). <code>oct -</code> / <code>oct +</code> shift the octave; the strip on the left is pitch bend.</li>
+    <li>The keyboard plays the active instrument; recording on this tab records the instrument.</li>
+    <li><code>Scale</code> — root note and scale (<code>CHROMATIC</code>, <code>MAJOR</code>, <code>HARM MINOR</code>, <code>NAT MINOR</code>, <code>BLUES MAJOR</code>, <code>BLUES MINOR</code>, <code>LYDIAN</code>, <code>PHRYGIAN</code>, <code>MIXOLYDIAN</code>). In-scale keys are highlighted and the keyboard follows the scale. Drums and Slicer always use chromatic mapping.</li>
+    <li><code>Chords</code> (Pro) — replaces the keys with seven degree pads. <code>I</code>–<code>VII</code> follow the root and scale, and the 3×3 mood grid (<code>DREAMY</code>, <code>POWER</code>, <code>BLUESY</code>, <code>DARK</code>, <code>AUTO</code>, <code>JAZZY</code>, <code>SWEET</code>, <code>OPEN</code>, <code>LUSH</code>) changes the chord quality. Slide a finger across the grid to morph chords; release to return to <code>AUTO</code>.</li>
+    <li><code>Arpeggiator</code> (Pro) — <code>on</code>/off, division (<code>4</code>, <code>4T</code>, <code>8</code>, <code>8T</code>, <code>16</code>, <code>16T</code>, <code>32</code>, <code>64</code>), mode (<code>UP</code>, <code>DOWN</code>, <code>UP-DOWN</code>, <code>RANDOM</code>, <code>ORDER</code>, <code>SEQ</code>) and <code>swing</code> (delays every second step by up to half a step).</li>
+    <li>In <code>SEQ</code> mode, <code>steps</code> sets the pattern length (1–64, default 16). While the pattern has empty steps, playing keys fills them in order; once full, a held key transposes the pattern. <code>pause</code> pauses or resumes, <code>clear</code> empties the pattern and <code>STEP</code> shows the active step.</li>
+  </ul>
+
+  <h2>6. INST tab</h2>
+  <p>The instrument buttons are <code>FM</code>, <code>VA</code>, <code>ACID</code>, <code>DRUMS</code>, <code>SLICER</code> and
+  <code>SAMPLER</code>. <code>FM</code>, <code>SLICER</code> and <code>SAMPLER</code> need Pro; otherwise the tab
+  shows <code>Unlock Pro</code>.</p>
+  <ul>
+    <li><strong>VA</strong> — virtual analog: two oscillators (<code>SIN</code>/<code>TRI</code>/<code>PWM</code>/<code>NOISE</code>, level, detune, PWM on the square wave), sub and noise, amp envelope, filter, filter envelope, LFO (waveform, sync, speed, amount, destination), portamento (mono) and presets (<code>INIT</code>, <code>PWM STRINGS</code>, <code>ANALOG BASS</code>, <code>WURLI</code>, <code>SOFT PAD</code>, <code>PLUCK</code>, <code>HOLLOW LEAD</code>, <code>SUB BASS</code>, <code>ACID</code>, <code>CHOP</code>, <code>NIGHT PAD</code>, <code>WIND</code>). <code>Save patch</code> and <code>Load patch</code> store and load a <code>.json</code> patch.</li>
+    <li><strong>ACID</strong> — TB-303-style mono bass: <code>SAW</code>/<code>SQR</code>, tune, level, cutoff, resonance, envelope, decay, accent, slide and presets (<code>INIT</code>, <code>SQUELCH</code>, <code>RUBBER</code>, <code>SCREAMER</code>, <code>DEEP BASS</code>).</li>
+    <li><strong>FM</strong> (Pro) — DX7-style engine with 32 voices. Pick cartridge <code>DEXED 01</code>, <code>SYNPREZ 01</code> or a <code>.syx</code> file (<code>FROM FILE…</code>), then a program from 1 to 32.</li>
+    <li><strong>DRUMS</strong> — 16 pads (MIDI notes 36–51, shown as <code>GM · C2–F3</code>). Load a <code>CASSETTE 808 CLEAN</code>/<code>WARM</code>/<code>HOT</code> pack or a pack <code>.zip</code> (<code>FROM FILE…</code>), load one sample with <code>Load sample</code>, copy the current tape selection to the selected pad with <code>Grab selection</code> and export a pack with <code>Save pack</code>. Each pad has <code>start</code>, <code>end</code>, <code>level</code>, <code>tuning</code> and <code>choke</code>; pads in the same choke group (1–5) cut each other off.</li>
+    <li><strong>SLICER</strong> (Pro) — load a built-in pack (<code>CW AMEN CLASSIC</code>, <code>JAZZY DRUM LOOP</code>) or a folder of WAVs (<code>FROM FOLDER…</code>), take the tape selection with <code>Grab selection</code>, and re-slice with <code>Lazy chop</code> or <code>Equal slices</code>. <code>slices</code> sets 1–32 slices; each slice has shared edges in <code>Edit · slice N</code> plus level and tuning. Slices play from buttons 1–32 or from consecutive chromatic keys.</li>
+    <li><strong>SAMPLER</strong> (Pro) — load a WAV or <code>Grab selection</code>. <code>LOOP</code>/<code>ONE SHOT</code> sets whether a held key loops; <code>GRANULAR</code> turns the sample into a grain cloud with <code>density</code> (1–60 Hz), <code>size</code> (5–300 ms), <code>position</code> (0–100%) and <code>spray</code> (0–100%). <code>Edit</code> sets start, end and level. The sample plays at original speed on C4 and is pitched by the keyboard.</li>
+    <li><strong>Audition bar</strong> — the wide play bar at the bottom of <code>INST</code> and <code>FX</code>: press and hold to play the active instrument, slide left or right to shift up to one octave, release to stop. Drums play the selected pad; Slicer plays the first slice.</li>
+  </ul>
+
+  <h2>7. FX tab</h2>
+  <p>Nine master effects on the mix bus. Each card has its number, an <code>on</code> switch and <code>↑</code> / <code>↓</code>
+  order arrows. Switched-off effects collapse to the header; turning one on sets its mix to 50% (Filter to
+  <code>LP 50%</code>). The chain order can be changed; the default is Crusher → Drive → Chorus → Delay →
+  Reverb → Vinyl Sim → Filter → Compressor → Limiter. Double-tap any knob to reset it to its default. The
+  audition bar sits at the bottom.</p>
+  <table>
+    <thead><tr><th>Effect</th><th>Controls</th></tr></thead>
+    <tbody>
+      <tr><td>Filter</td><td><code>LP xx%</code> / <code>OFF</code> / <code>HP xx%</code> sweep, <code>reso</code></td></tr>
+      <tr><td>Drive</td><td>mode <code>NORMAL</code> / <code>TUBE SCREAMER</code> / <code>METAL</code>, <code>drive</code>, <code>tone</code>, <code>mix</code></td></tr>
+      <tr><td>Chorus</td><td><code>I</code> and <code>II</code> switches, <code>rate</code>, <code>depth</code>, <code>mix</code></td></tr>
+      <tr><td>Delay</td><td><code>Sync</code>, division <code>1/16</code>…<code>2</code> (when synced), <code>time</code> 20–1000 ms (when unsynced), <code>feedback</code>, <code>mix</code></td></tr>
+      <tr><td>Reverb</td><td><code>ROOM</code> / <code>PLATE</code> / <code>SHIMMER</code>, <code>size</code>, <code>damp</code>, <code>shimmer</code> (SHIMMER only), <code>mix</code></td></tr>
+      <tr><td>Crusher</td><td><code>rate</code> 200 Hz–48 kHz, <code>bits</code> 1–16, <code>jitter</code>, <code>mix</code></td></tr>
+      <tr><td>Compressor</td><td><code>thresh</code>, <code>ratio</code>, <code>attack</code>, <code>release</code>, <code>mix</code></td></tr>
+      <tr><td>Limiter</td><td><code>push</code>, <code>ceiling</code>, <code>release</code>, <code>mix</code></td></tr>
+      <tr><td>Vinyl sim</td><td><code>wow</code>, <code>crackle</code>, <code>tone</code>, <code>mix</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>8. MIX tab</h2>
+  <ul>
+    <li><code>Master</code> — <code>volume</code> and <code>pan</code> for the whole mix, applied after the master FX.</li>
+    <li>Four channels — vertical <code>lvl</code> fader and meter, <code>pan</code>, <code>send</code> (0% = dry track, 100% = full master FX; default 100%), <code>solo</code> and <code>mute</code>.</li>
+    <li>Master volume and pan also apply to the mix WAV export, so the file sounds like what you hear. Track exports use each track's own level and pan without the master FX.</li>
+  </ul>
+
+  <h2>9. EDIT tab</h2>
+  <h3>Metronome</h3>
+  <ul>
+    <li>Mode <code>OFF</code> / <code>ON REC</code> / <code>ON</code>, <code>Count-in 1 bar</code> (with <code>ON REC</code>), <code>level</code>, <code>tempo</code> (40–240 BPM), <code>Tap</code> tempo, <code>-5</code> / <code>-1</code> / <code>+1</code> / <code>+5</code> BPM buttons and <code>REC WAIT ON/OFF</code>.</li>
+    <li>Tap tempo averages your recent taps; a long pause starts the count over.</li>
+  </ul>
+  <h3>Edit</h3>
+  <ul>
+    <li>Scope: <code>Armed track</code> or <code>All tracks</code> (on the automation graph it becomes <code>SINGLE AUTO</code> / <code>ALL AUTO</code>).</li>
+    <li><code>Copy</code> stores the selection and leaves the playhead at its end; <code>Paste</code> drops it at the playhead.</li>
+    <li><code>Erase</code> silences the selection in place; <code>Remove</code> deletes the selection and closes the gap, shortening the tape and clearing the selection.</li>
+    <li><code>Normalize</code> and <code>Make mono</code> apply to the selection, or to the whole track/all tracks when nothing is selected. Both stop the transport first.</li>
+    <li><code>Snap to grid ON/OFF</code> snaps selections and scrubbing to the tempo grid; <code>Clear selection</code> drops the selection and loop.</li>
+  </ul>
+  <h3>Bounce</h3>
+  <ul>
+    <li><code>Bake FX ON/OFF</code> — with <code>Bake FX</code> on, bounce renders through the mixer (level, pan, send, mute/solo) and master FX, and baked automation lines are removed because their effect is now in the audio. With it off, bounce sums the raw tracks.</li>
+    <li><code>Bounce self</code> renders the armed track into that same track and resets its mixer; with <code>Bake FX</code> on, its FX, level, pan and send are printed into the audio.</li>
+    <li><code>Bounce down</code> renders the armed track and the track below into the armed track and clears the lower track.</li>
+    <li><code>Bounce all</code> renders all four tracks into the armed track and clears the other tracks.</li>
+    <li><code>UNDO</code> restores both the audio and the mixer.</li>
+  </ul>
+  <h3>Tape speed (Pro)</h3>
+  <ul>
+    <li><code>VERY LOW</code> (0.5×), <code>LOW</code> (0.75×), <code>NORMAL</code> (1×) and <code>HIGH</code> (1.5×). Pitch follows speed; without Pro the tape plays at normal speed.</li>
+  </ul>
+
+  <h2>10. OPT tab</h2>
+  <h3>Options</h3>
+  <ul>
+    <li><code>New</code> starts a fresh project; <code>Open</code> loads a <code>.4track</code> file; <code>Save</code> overwrites the current file; <code>Save as</code> writes a new file. A <code>.4track</code> file is a ZIP holding the audio and the project settings.</li>
+    <li><code>Save</code> is enabled once the project has a file; <code>Open</code> and <code>Save as</code> are disabled while a project is loading or saving (<code>WORKING…</code>).</li>
+    <li>The current session is autosaved in the app's private storage and restored the next time you open TapeLoop. Use <code>Save as</code> to create a portable file you can copy or share.</li>
+  </ul>
+  <h3>Export</h3>
+  <ul>
+    <li><code>Export mix WAV</code> writes the full mix with master FX, master volume/pan and the current tape speed to <code>Music/4track/4track_mix_YYYYMMDD_HHMMSS.wav</code>.</li>
+    <li><code>Export 4 tracks</code> (Pro) writes four files <code>4track_t1_…wav</code> to <code>4track_t4_…wav</code>, one per track with its own level and pan, without the master FX, at the current tape speed.</li>
+    <li>Export runs in the background; <code>EXPORTING…</code> shows progress and the result line reports the saved files.</li>
+  </ul>
+  <h3>MIDI (Pro)</h3>
+  <ul>
+    <li>Lists connected MIDI devices. Tap one to select it; <code>Refresh MIDI</code> rescans and <code>Disconnect</code> drops the input. The port closes when the app goes to the background and reconnects when you return.</li>
+    <li>MIDI notes play the active instrument; pitch bend shifts it by up to two semitones.</li>
+    <li><code>MIDI Learn</code> arms learning: touch a knob or control in the app, then turn a knob on your MIDI controller to bind it. One CC drives one control and one control has one CC. <code>MAPS · N</code> shows the number of bindings; <code>Clear</code> removes them.</li>
+    <li><code>Save MIDI</code> and <code>Load MIDI</code> store and restore the bindings as a <code>.json</code> file.</li>
+  </ul>
+  <p><code>Privacy Policy</code> opens the privacy policy site.</p>
+
+  <h2>11. Automation</h2>
+  <ul>
+    <li>Tap the cassette reels in the OLED to switch the tape view to the automation graph; tap again to return to waveforms.</li>
+    <li>Only <code>MIX</code> and master <code>FX</code> knobs are automatable. Roll the tape with <code>REC</code> up and move a knob: the movement is written as a line on the tape. Each touch rewrites its own range, so a new pass over the same spot overwrites it. Turning knobs without <code>REC</code> just changes their value.</li>
+    <li>The graph shows one parameter at a time. Use <code>&lt;</code> / <code>&gt;</code> or tap the parameter name to pick another recorded parameter. Drag to select a range, pinch to zoom, double-tap inside the selection to clear it.</li>
+    <li>A line plays only between its first and last point. Outside that range the knob sets the value, and after playback the parameter returns to the value the knob had when the first point was written.</li>
+    <li>Automation follows tape speed, loop wraps and varispeed.</li>
+    <li>With the graph up, <code>Copy</code>, <code>Paste</code> and <code>Erase</code> edit automation points only (not audio) and use the <code>SINGLE AUTO</code> / <code>ALL AUTO</code> scope. <code>Remove</code> cuts points together with the audio it removes. <code>UNDO</code> restores automation changes too.</li>
+  </ul>
+
+  <h2>12. Pro</h2>
+  <p>One optional one-time purchase unlocks:</p>
+  <ul>
+    <li><code>Export 4 tracks</code></li>
+    <li><code>MIDI</code> input and <code>MIDI Learn</code></li>
+    <li><code>FM</code> instrument</li>
+    <li><code>Chords</code> on the keyboard</li>
+    <li><code>SLICER</code> instrument</li>
+    <li><code>SAMPLER</code> instrument</li>
+    <li><code>Arpeggiator</code></li>
+    <li><code>Tape speed</code></li>
+  </ul>
+  <p>Open the Pro panel from any <code>Unlock Pro</code> button to see the price, <code>Buy</code>, <code>Restore</code> and
+  the privacy policy button. Entitlement is handled by Google Play. Without Pro, saved Pro settings stay in
+  the project but are bypassed: VA plays, tape speed stays <code>NORMAL</code> and the arpeggiator is off.</p>
+
+  <h2>13. Good to know</h2>
+  <ul>
+    <li><strong>Knobs</strong> — drag up or down to turn; double-tap to reset to the default value. A slow drag moves in finer steps.</li>
+    <li><strong>Projects</strong> — <code>.4track</code> files contain the audio, mixer/FX/instrument settings, lyrics, automation, samples and MIDI bindings. The autosave slot is private to the app.</li>
+    <li><strong>Sample browser</strong> — <code>Load sample</code>/<code>Load WAV</code> lets you pick WAV files or a folder of WAVs; it remembers the folder per role (drums, slicer, sampler).</li>
+    <li><strong>System audio</strong> — Android requires screen-recording consent. If you stop the capture from the notification or lock the screen, the take ends.</li>
+    <li><strong>Undo</strong> — one step for audio edits, takes, bounces and automation. <code>Normalize</code> and <code>Make mono</code> stop playback first.</li>
+    <li><strong>Storage</strong> — exported WAVs go to <code>Music/4track</code>; projects and MIDI maps are saved wherever you choose in the Android document picker.</li>
+  </ul>
+  <p><strong>Privacy policy:</strong> <a href="privacy.html">English and Polish</a> ·
+  <a href="en.html">English only</a> · <a href="pl.html">tylko po polsku</a><br>
+  Contact: <a href="mailto:pawel.bochenski@gmail.com">pawel.bochenski@gmail.com</a></p>
+</article>
+
+<article id="pl">
+<h1>Instrukcja obsługi TapeLoop</h1>
+  <p class="meta"><strong>Aplikacja:</strong> TapeLoop (pakiet Android <code>pl.pbochenski.track4</code>)<br>
+  <strong>Deweloper:</strong> pbochenski</p>
+
+  <p>TapeLoop to czterośladowy magnetofon i stacja muzyczna na Androida. Nagrywaj dźwięk z mikrofonu lub
+  z innych aplikacji, graj wbudowanymi instrumentami na taśmę, edytuj i zapętlaj take'i, kształtuj miks
+  efektami master, automatyzuj pokrętła i eksportuj pliki WAV. Wszystko działa offline na Twoim
+  urządzeniu; projekty to zwykłe pliki <code>.4track</code> zapisywane w wybranym miejscu. Część funkcji
+  należy do opcjonalnego, jednorazowego odblokowania Pro.</p>
+
+  <div class="note"><strong>Szybki start:</strong>
+  <ol>
+    <li>Dotknij jednego z czterech wierszy przebiegu, aby uzbroić ślad (<code>● ARM</code>).</li>
+    <li>Wybierz źródło: zakładka <code>MIC</code> nagrywa mikrofon, każda inna — aktywny instrument.</li>
+    <li>Naciśnij <code>●</code> (<code>REC</code>, zastępowanie) lub <code>OVR</code> (dogrywanie) i graj; zakończ <code>■</code> (stop) lub <code>▶</code>.</li>
+    <li>Przeciągnij po przebiegu, aby zaznaczyć fragment; zaznaczenie jest jednocześnie pętlą.</li>
+    <li>W <code>OPT</code> wybierz <code>Save as</code>, aby zapisać projekt, albo <code>Export</code>, aby zapisać pliki WAV.</li>
+  </ol></div>
+
+  <h2>1. Ekran i taśma</h2>
+  <ul>
+    <li><strong>Pasek OLED</strong> — stan transportu (<code>STOP</code>, <code>PLAY</code>, <code>REC</code>, <code>REC-O</code>, <code>WAIT</code>), pozycja taśmy, tempo w BPM, cztery wiersze śladów, szpule i przycisk widoku taśmy.</li>
+    <li><strong>Szpule</strong> (przycisk kasety) — dotknięcie przełącza między przebiegami a wykresem automatyzacji.</li>
+    <li><strong>Strzałka</strong> — zwija lub rozwija cztery wiersze śladów (tablety startują z pełną taśmą).</li>
+    <li><strong>Wiersze śladów</strong> — przebieg każdego śladu z siatką taktów i bitów, głowica pośrodku, znacznik uzbrojenia <code>● ARM</code> i czerwony przebieg na żywo podczas nagrywania.</li>
+    <li><strong>Pasek przewijania</strong> — przeciągnij, aby przesunąć głowicę; działa z ustawieniem <code>Snap to grid</code>.</li>
+  </ul>
+  <table>
+    <thead><tr><th>Gest na wierszu śladu</th><th>Co robi</th></tr></thead>
+    <tbody>
+      <tr><td>Dotknięcie</td><td>Uzbraja ślad do nagrywania.</td></tr>
+      <tr><td>Przeciągnięcie w lewo lub w prawo</td><td>Tworzy zaznaczenie; zaznaczenie staje się aktywną pętlą (różowy obszar).</td></tr>
+      <tr><td>Podwójne dotknięcie wewnątrz zaznaczenia</td><td>Czyści zaznaczenie i pętlę.</td></tr>
+      <tr><td>Podwójne dotknięcie poza zaznaczeniem</td><td>Uzbraja ślad.</td></tr>
+      <tr><td>Uszczypnięcie</td><td>Powiększa lub pomniejsza oś czasu wokół głowicy.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Transport</h2>
+  <table>
+    <thead><tr><th>Przycisk</th><th>Co robi</th></tr></thead>
+    <tbody>
+      <tr><td><code>⏮</code></td><td>Skacze do początku pętli, gdy pętla jest ustawiona, inaczej do początku zaznaczenia, a gdy go nie ma — do początku taśmy.</td></tr>
+      <tr><td><code>▶</code></td><td>Odtwarza. Naciśnięty podczas nagrywania kończy <code>REC</code> i domyka take.</td></tr>
+      <tr><td><code>●</code> (<code>REC</code>)</td><td>Nagrywa w trybie zastępowania na uzbrojonym śladzie.</td></tr>
+      <tr><td><code>OVR</code></td><td>Nagrywa w trybie dogrywania na uzbrojonym śladzie.</td></tr>
+      <tr><td><code>■</code></td><td>Zatrzymuje. Ponowne <code>■</code> na zatrzymanym transporcie wycisza wszystkie dźwięki i ogony efektów.</td></tr>
+      <tr><td><code>UNDO</code></td><td>Cofa ostatni take, edycję, bounce lub zmianę automatyzacji.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Nagrywanie</h2>
+  <ul>
+    <li>Nagrywanie trafia na uzbrojony ślad. Dotknij wiersza przebiegu, aby go uzbroić; wtedy pojawia się <code>● ARM</code>.</li>
+    <li>Otwarta zakładka wybiera źródło: <code>MIC</code> nagrywa mikrofon, a każda inna — aktywny instrument.</li>
+    <li><code>REC</code> (zastępowanie) pisze nowy take na istniejącym dźwięku. Cisza nie wycina: ciche fragmenty zostawiają to, co już jest na taśmie. <code>OVR</code> (dogrywanie) dokłada nowy take na istniejący dźwięk.</li>
+    <li>Przy aktywnym zaznaczeniu/pętli nagrywanie startuje od początku pętli i zawija na jej końcu. Pętlę można budować przejściami: <code>OVR</code> dokłada każde przejście, <code>REC</code> zastępuje.</li>
+    <li><code>REC WAIT</code> (w <code>EDIT</code>) uzbraja take; nagrywanie startuje, gdy sygnał przekroczy <code>rec threshold</code> ustawiony w <code>MIC</code>. <code>Count-in 1 bar</code> (w <code>EDIT</code>, przy metronomie <code>ON REC</code>) odtwarza jeden takt przed nagraniem.</li>
+    <li><code>UNDO</code> podczas nagrywania najpierw zatrzymuje take, a potem go cofa. Dostępny jest jeden krok cofnięcia na take lub operację.</li>
+  </ul>
+
+  <h2>4. Zakładka MIC</h2>
+  <ul>
+    <li><code>input gain</code> — wzmocnienie mikrofonu, 0–400% (100% to jedność, 400% to +12 dB). Pionowy miernik obok pokazuje bieżący poziom wejścia.</li>
+    <li><code>rec threshold</code> — poziom, przy którym <code>REC WAIT</code> startuje take (-60 do -6 dBFS).</li>
+    <li><code>Monitor ON/OFF</code> — podsłuch mikrofonu na wyjściu podczas nagrywania. Używaj słuchawek; głośniki mogą wejść w sprzężenie.</li>
+    <li><code>Record system audio</code> — nagrywa dźwięk z innych aplikacji. Android prosi o zgodę na nagrywanie ekranu; powiadomienie na pierwszym planie ma przycisk <code>Stop</code>, a take działa dalej, gdy na ekranie jest inna aplikacja. Ponowne dotknięcie przycisku zatrzymuje przechwytywanie. Mikrofon ustępuje miejsca, gdy działa system audio, i wraca po jego zakończeniu.</li>
+    <li><code>Lyrics / Chords</code> — zwykłe pole tekstowe na tekst piosenki lub akordy; dotknij <code>Done</code>, aby z niego wyjść. Zapisuje się w projekcie.</li>
+    <li>Gdy TapeLoop przechodzi w tło bez przechwytywania system audio, mikrofon się zatrzymuje, a sesja jest zapisywana w autosave.</li>
+  </ul>
+
+  <h2>5. Zakładka KEYS</h2>
+  <ul>
+    <li>Klawiatura ekranowa w wybranej oktawie (<code>C</code> do <code>F</code> następnej oktawy; <code>Zoom</code> pokazuje dwie pełne oktawy). <code>oct -</code> / <code>oct +</code> zmieniają oktawę; pasek po lewej to pitch bend.</li>
+    <li>Klawiatura gra aktywnym instrumentem; nagrywanie z tej zakładki nagrywa instrument.</li>
+    <li><code>Scale</code> — dźwięk główny (root) i skala (<code>CHROMATIC</code>, <code>MAJOR</code>, <code>HARM MINOR</code>, <code>NAT MINOR</code>, <code>BLUES MAJOR</code>, <code>BLUES MINOR</code>, <code>LYDIAN</code>, <code>PHRYGIAN</code>, <code>MIXOLYDIAN</code>). Klawisze należące do skali są podświetlone, a klawiatura trzyma się skali. Drums i Slicer zawsze grają chromatycznie.</li>
+    <li><code>Chords</code> (Pro) — zastępuje klawisze siedmioma padami stopni. <code>I</code>–<code>VII</code> wynikają ze skali i dźwięku głównego, a siatka 3×3 (<code>DREAMY</code>, <code>POWER</code>, <code>BLUESY</code>, <code>DARK</code>, <code>AUTO</code>, <code>JAZZY</code>, <code>SWEET</code>, <code>OPEN</code>, <code>LUSH</code>) zmienia barwę akordów. Przesuń palec po siatce, aby przechodzić między akordami; po puszczeniu wracają do <code>AUTO</code>.</li>
+    <li><code>Arpeggiator</code> (Pro) — <code>on</code>/off, podziałka (<code>4</code>, <code>4T</code>, <code>8</code>, <code>8T</code>, <code>16</code>, <code>16T</code>, <code>32</code>, <code>64</code>), tryb (<code>UP</code>, <code>DOWN</code>, <code>UP-DOWN</code>, <code>RANDOM</code>, <code>ORDER</code>, <code>SEQ</code>) oraz <code>swing</code> (opóźnia co drugi krok o maksymalnie pół kroku).</li>
+    <li>W trybie <code>SEQ</code> pokrętło <code>steps</code> ustawia długość wzorca (1–64, domyślnie 16). Dopóki we wzorcu są wolne kroki, grane klawisze wpisują je w kolejności; gdy wzorzec jest pełny, przytrzymany klawisz transponuje wzorzec. <code>pause</code> wstrzymuje lub wznawia, <code>clear</code> czyści wzorzec, a <code>STEP</code> pokazuje aktywny krok.</li>
+  </ul>
+
+  <h2>6. Zakładka INST</h2>
+  <p>Przyciski instrumentów to <code>FM</code>, <code>VA</code>, <code>ACID</code>, <code>DRUMS</code>, <code>SLICER</code> i
+  <code>SAMPLER</code>. <code>FM</code>, <code>SLICER</code> i <code>SAMPLER</code> wymagają Pro; bez niego
+  zakładka pokazuje <code>Unlock Pro</code>.</p>
+  <ul>
+    <li><strong>VA</strong> — wirtualny analog: dwa oscylatory (<code>SIN</code>/<code>TRI</code>/<code>PWM</code>/<code>NOISE</code>, poziom, odstrojenie, PWM przy fali prostokątnej), sub i noise, obwiednia wzmocnienia, filtr, obwiednia filtra, LFO (kształt, sync, szybkość, głębokość, cel) oraz portamento (mono). Presety: <code>INIT</code>, <code>PWM STRINGS</code>, <code>ANALOG BASS</code>, <code>WURLI</code>, <code>SOFT PAD</code>, <code>PLUCK</code>, <code>HOLLOW LEAD</code>, <code>SUB BASS</code>, <code>ACID</code>, <code>CHOP</code>, <code>NIGHT PAD</code>, <code>WIND</code>. <code>Save patch</code> i <code>Load patch</code> zapisują i wczytują patch jako plik <code>.json</code>.</li>
+    <li><strong>ACID</strong> — bas mono w duchu TB-303: <code>SAW</code>/<code>SQR</code>, tune, level, cutoff, rezonans, env, decay, accent, slide oraz presety (<code>INIT</code>, <code>SQUELCH</code>, <code>RUBBER</code>, <code>SCREAMER</code>, <code>DEEP BASS</code>).</li>
+    <li><strong>FM</strong> (Pro) — silnik w stylu DX7 z 32 głosami. Wybierz kartridż <code>DEXED 01</code>, <code>SYNPREZ 01</code> lub plik <code>.syx</code> (<code>FROM FILE…</code>), a potem program od 1 do 32.</li>
+    <li><strong>DRUMS</strong> — 16 padów (nuty MIDI 36–51, pokazywane jako <code>GM · C2–F3</code>). Wczytaj paczkę <code>CASSETTE 808 CLEAN</code>/<code>WARM</code>/<code>HOT</code> lub plik <code>.zip</code> (<code>FROM FILE…</code>), wczytaj jeden sample przez <code>Load sample</code>, skopiuj bieżące zaznaczenie taśmy na wybrany pad przez <code>Grab selection</code> i wyeksportuj paczkę przez <code>Save pack</code>. Każdy pad ma <code>start</code>, <code>end</code>, <code>level</code>, <code>tuning</code> i <code>choke</code>; pady w tej samej grupie choke (1–5) wyciszają się wzajemnie.</li>
+    <li><strong>SLICER</strong> (Pro) — wczytaj wbudowaną paczkę (<code>CW AMEN CLASSIC</code>, <code>JAZZY DRUM LOOP</code>) lub folder plików WAV (<code>FROM FOLDER…</code>), pobierz zaznaczenie taśmy przez <code>Grab selection</code> i podziel je przez <code>Lazy chop</code> lub <code>Equal slices</code>. <code>slices</code> ustawia 1–32 cięcia; każde cięcie ma wspólne krawędzie w <code>Edit · slice N</code> oraz poziom i strojenie. Cięcia grają z przycisków 1–32 lub z kolejnych klawiszy chromatycznych.</li>
+    <li><strong>SAMPLER</strong> (Pro) — wczytaj plik WAV lub <code>Grab selection</code>. <code>LOOP</code>/<code>ONE SHOT</code> ustawia, czy przytrzymany klawisz zapętla sample; <code>GRANULAR</code> zamienia sample w chmurę ziaren z pokrętłami <code>density</code> (1–60 Hz), <code>size</code> (5–300 ms), <code>position</code> (0–100%) i <code>spray</code> (0–100%). <code>Edit</code> ustawia początek, koniec i poziom. Sample gra z oryginalną prędkością na C4 i zmienia wysokość razem z klawiaturą.</li>
+    <li><strong>Pasek odsłuchu</strong> — szeroki pasek na dole <code>INST</code> i <code>FX</code>: przytrzymaj, aby zagrać aktywnym instrumentem, przesuń w lewo lub w prawo, aby zmienić wysokość o maksymalnie oktawę, puść, aby zatrzymać. Drums grają wybrany pad, Slicer — pierwsze cięcie.</li>
+  </ul>
+
+  <h2>7. Zakładka FX</h2>
+  <p>Dziewięć efektów master na wspólnym busie miksu. Każda karta ma numer, przełącznik <code>on</code> i
+  strzałki kolejności <code>↑</code> / <code>↓</code>. Wyłączony efekt zwija się do nagłówka; włączenie ustawia
+  jego <code>mix</code> na 50% (Filter na <code>LP 50%</code>). Kolejność łańcucha można zmieniać; domyślnie
+  jest to Crusher → Drive → Chorus → Delay → Reverb → Vinyl Sim → Filter → Compressor → Limiter. Podwójne
+  dotknięcie pokrętła przywraca jego wartość domyślną. Na dole jest pasek odsłuchu.</p>
+  <table>
+    <thead><tr><th>Efekt</th><th>Pokrętła</th></tr></thead>
+    <tbody>
+      <tr><td>Filter</td><td>przemiata <code>LP xx%</code> / <code>OFF</code> / <code>HP xx%</code>, <code>reso</code></td></tr>
+      <tr><td>Drive</td><td>tryb <code>NORMAL</code> / <code>TUBE SCREAMER</code> / <code>METAL</code>, <code>drive</code>, <code>tone</code>, <code>mix</code></td></tr>
+      <tr><td>Chorus</td><td>przełączniki <code>I</code> i <code>II</code>, <code>rate</code>, <code>depth</code>, <code>mix</code></td></tr>
+      <tr><td>Delay</td><td><code>Sync</code>, podziałka <code>1/16</code>…<code>2</code> (przy sync), <code>time</code> 20–1000 ms (bez sync), <code>feedback</code>, <code>mix</code></td></tr>
+      <tr><td>Reverb</td><td><code>ROOM</code> / <code>PLATE</code> / <code>SHIMMER</code>, <code>size</code>, <code>damp</code>, <code>shimmer</code> (tylko SHIMMER), <code>mix</code></td></tr>
+      <tr><td>Crusher</td><td><code>rate</code> 200 Hz–48 kHz, <code>bits</code> 1–16, <code>jitter</code>, <code>mix</code></td></tr>
+      <tr><td>Compressor</td><td><code>thresh</code>, <code>ratio</code>, <code>attack</code>, <code>release</code>, <code>mix</code></td></tr>
+      <tr><td>Limiter</td><td><code>push</code>, <code>ceiling</code>, <code>release</code>, <code>mix</code></td></tr>
+      <tr><td>Vinyl sim</td><td><code>wow</code>, <code>crackle</code>, <code>tone</code>, <code>mix</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>8. Zakładka MIX</h2>
+  <ul>
+    <li><code>Master</code> — <code>volume</code> i <code>pan</code> całego miksu, stosowane po efektach master.</li>
+    <li>Cztery kanały — pionowy suwak <code>lvl</code> z miernikiem, <code>pan</code>, <code>send</code> (0% = czysty ślad, 100% = pełne efekty master; domyślnie 100%), <code>solo</code> i <code>mute</code>.</li>
+    <li>Volume i pan master działają też na eksport miksu WAV, więc plik brzmi jak odsłuch. Eksport pojedynczych śladów używa tylko ich poziomu i panu, bez efektów master.</li>
+  </ul>
+
+  <h2>9. Zakładka EDIT</h2>
+  <h3>Metronom</h3>
+  <ul>
+    <li>Tryb <code>OFF</code> / <code>ON REC</code> / <code>ON</code>, <code>Count-in 1 bar</code> (przy <code>ON REC</code>), <code>level</code>, <code>tempo</code> (40–240 BPM), <code>Tap</code>, przyciski <code>-5</code> / <code>-1</code> / <code>+1</code> / <code>+5</code> BPM oraz <code>REC WAIT ON/OFF</code>.</li>
+    <li>Tap tempo uśrednia ostatnie dotknięcia; długa przerwa zaczyna liczenie od nowa.</li>
+  </ul>
+  <h3>Edycja</h3>
+  <ul>
+    <li>Zakres: <code>Armed track</code> lub <code>All tracks</code> (na wykresie automatyzacji zmienia się w <code>SINGLE AUTO</code> / <code>ALL AUTO</code>).</li>
+    <li><code>Copy</code> zapisuje zaznaczenie i zostawia głowicę na jego końcu; <code>Paste</code> wkleja je w miejscu głowicy.</li>
+    <li><code>Erase</code> wycisza zaznaczenie w miejscu; <code>Remove</code> usuwa zaznaczenie i zamyka lukę, skracając taśmę i czyszcząc zaznaczenie.</li>
+    <li><code>Normalize</code> i <code>Make mono</code> działają na zaznaczeniu, a bez zaznaczenia na całym śladzie lub wszystkich śladach. Oba zatrzymują transport przed rozpoczęciem.</li>
+    <li><code>Snap to grid ON/OFF</code> przyciąga zaznaczenia i przewijanie do siatki tempa; <code>Clear selection</code> czyści zaznaczenie i pętlę.</li>
+  </ul>
+  <h3>Bounce</h3>
+  <ul>
+    <li><code>Bake FX ON/OFF</code> — przy włączonym <code>Bake FX</code> bounce przechodzi przez miks (poziom, pan, send, mute/solo) i efekty master, a zapisane linie automatyzacji są usuwane, bo ich efekt jest już w dźwięku. Bez <code>Bake FX</code> bounce sumuje surowe ślady.</li>
+    <li><code>Bounce self</code> wgrywa uzbrojony ślad w ten sam ślad i resetuje jego miks; przy włączonym <code>Bake FX</code> efekt, poziom, pan i send są zapisywane w dźwięku.</li>
+    <li><code>Bounce down</code> wgrywa uzbrojony ślad i ślad pod nim w uzbrojony ślad i czyści dolny ślad.</li>
+    <li><code>Bounce all</code> wgrywa wszystkie cztery ślady w uzbrojony ślad i czyści pozostałe.</li>
+    <li><code>UNDO</code> przywraca zarówno dźwięk, jak i miks.</li>
+  </ul>
+  <h3>Prędkość taśmy (Pro)</h3>
+  <ul>
+    <li><code>VERY LOW</code> (0,5×), <code>LOW</code> (0,75×), <code>NORMAL</code> (1×) i <code>HIGH</code> (1,5×). Wysokość dźwięku podąża za prędkością; bez Pro taśma gra z normalną prędkością.</li>
+  </ul>
+
+  <h2>10. Zakładka OPT</h2>
+  <h3>Opcje</h3>
+  <ul>
+    <li><code>New</code> zaczyna nowy projekt; <code>Open</code> wczytuje plik <code>.4track</code>; <code>Save</code> nadpisuje bieżący plik; <code>Save as</code> zapisuje nowy plik. Plik <code>.4track</code> to archiwum ZIP z dźwiękiem i ustawieniami projektu.</li>
+    <li><code>Save</code> jest aktywne, gdy projekt ma już plik; <code>Open</code> i <code>Save as</code> są wyłączone, gdy projekt się wczytuje lub zapisuje (<code>WORKING…</code>).</li>
+    <li>Bieżąca sesja jest zapisywana w autosave w prywatnej pamięci aplikacji i przywracana przy następnym otwarciu TapeLoop. Użyj <code>Save as</code>, aby utworzyć przenośny plik, który można skopiować lub udostępnić.</li>
+  </ul>
+  <h3>Eksport</h3>
+  <ul>
+    <li><code>Export mix WAV</code> zapisuje pełny miks z efektami master, volume/pan master i bieżącą prędkością taśmy do <code>Music/4track/4track_mix_YYYYMMDD_HHMMSS.wav</code>.</li>
+    <li><code>Export 4 tracks</code> (Pro) zapisuje cztery pliki <code>4track_t1_…wav</code> do <code>4track_t4_…wav</code>, po jednym na ślad, z jego poziomem i panem, bez efektów master, z bieżącą prędkością taśmy.</li>
+    <li>Eksport działa w tle; <code>EXPORTING…</code> pokazuje postęp, a linia wyniku podaje zapisane pliki.</li>
+  </ul>
+  <h3>MIDI (Pro)</h3>
+  <ul>
+    <li>Lista podłączonych urządzeń MIDI. Dotknij urządzenia, aby je wybrać; <code>Refresh MIDI</code> skanuje ponownie, a <code>Disconnect</code> rozłącza wejście. Port zamyka się, gdy aplikacja przechodzi w tło, i wraca po powrocie.</li>
+    <li>Nuty MIDI grają aktywnym instrumentem; pitch bend przesuwa wysokość o maksymalnie dwa półtony.</li>
+    <li><code>MIDI Learn</code> uzbraja naukę: dotknij pokrętła lub kontrolki w aplikacji, a potem przekręć pokrętło na kontrolerze MIDI, aby je przypisać. Jedno CC steruje jedną kontrolką, a jedna kontrolka ma jedno CC. <code>MAPS · N</code> pokazuje liczbę przypisań; <code>Clear</code> je usuwa.</li>
+    <li><code>Save MIDI</code> i <code>Load MIDI</code> zapisują i wczytują przypisania jako plik <code>.json</code>.</li>
+  </ul>
+  <p><code>Privacy Policy</code> otwiera stronę polityki prywatności.</p>
+
+  <h2>11. Automatyzacja</h2>
+  <ul>
+    <li>Dotknij szpul kasety w pasku OLED, aby przełączyć widok taśmy na wykres automatyzacji; ponowne dotknięcie wraca do przebiegów.</li>
+    <li>Automatyzować można tylko pokrętła <code>MIX</code> i efektów master <code>FX</code>. Przewiń taśmę z włączonym <code>REC</code> i poruszaj pokrętłem: ruch zapisuje się jako linia na taśmie. Każde dotknięcie nadpisuje swój zakres, więc nowe przejście po tym samym miejscu zastępuje linię. Pokrętła bez <code>REC</code> tylko zmieniają wartość.</li>
+    <li>Wykres pokazuje jeden parametr naraz. Użyj <code>&lt;</code> / <code>&gt;</code> lub dotknij nazwy parametru, aby wybrać inny zapisany parametr. Przeciągnij, aby zaznaczyć zakres, uszczypnij, aby powiększyć, podwójnie dotknij wewnątrz zaznaczenia, aby je wyczyścić.</li>
+    <li>Linia gra tylko między pierwszym a ostatnim punktem. Poza tym zakresem wartość ustawia pokrętło, a po odtworzeniu parametr wraca do wartości, jaką pokrętło miało przy zapisie pierwszego punktu.</li>
+    <li>Automatyzacja podąża za prędkością taśmy, zawijaniem pętli i varispeed.</li>
+    <li>Na wykresie <code>Copy</code>, <code>Paste</code> i <code>Erase</code> edytują wyłącznie punkty automatyzacji (nie dźwięk) i używają zakresu <code>SINGLE AUTO</code> / <code>ALL AUTO</code>. <code>Remove</code> wycina punkty razem z usuwanym dźwiękiem. <code>UNDO</code> cofa też zmiany automatyzacji.</li>
+  </ul>
+
+  <h2>12. Pro</h2>
+  <p>Opcjonalny, jednorazowy zakup odblokowuje:</p>
+  <ul>
+    <li><code>Export 4 tracks</code></li>
+    <li>wejście <code>MIDI</code> i <code>MIDI Learn</code></li>
+    <li>instrument <code>FM</code></li>
+    <li><code>Chords</code> na klawiaturze</li>
+    <li>instrument <code>SLICER</code></li>
+    <li>instrument <code>SAMPLER</code></li>
+    <li><code>Arpeggiator</code></li>
+    <li><code>Tape speed</code></li>
+  </ul>
+  <p>Panel Pro otworzysz dowolnym przyciskiem <code>Unlock Pro</code>; są tam cena, <code>Buy</code>, <code>Restore</code> i
+  przycisk polityki prywatności. Uprawnienie obsługuje Google Play. Bez Pro zapisane ustawienia Pro
+  zostają w projekcie, ale są pomijane: gra VA, prędkość taśmy to <code>NORMAL</code>, a arpeggiator jest
+  wyłączony.</p>
+
+  <h2>13. Warto wiedzieć</h2>
+  <ul>
+    <li><strong>Pokrętła</strong> — przeciągaj w górę lub w dół, aby kręcić; podwójne dotknięcie przywraca wartość domyślną. Powolne przeciąganie daje drobniejszy krok.</li>
+    <li><strong>Projekty</strong> — pliki <code>.4track</code> zawierają dźwięk, ustawienia miksu/efektów/instrumentów, teksty, automatyzację, sample i przypisania MIDI. Slot autosave jest prywatny dla aplikacji.</li>
+    <li><strong>Przeglądarka sampli</strong> — <code>Load sample</code>/<code>Load WAV</code> pozwala wybrać pliki WAV lub folder z plikami WAV; zapamiętuje folder osobno dla perkusji, slicera i samplera.</li>
+    <li><strong>System audio</strong> — Android wymaga zgody na nagrywanie ekranu. Jeśli zatrzymasz przechwytywanie w powiadomieniu lub zablokujesz ekran, take się kończy.</li>
+    <li><strong>Undo</strong> — jeden krok dla edycji dźwięku, take'ów, bounce'ów i automatyzacji. <code>Normalize</code> i <code>Make mono</code> zatrzymują najpierw odtwarzanie.</li>
+    <li><strong>Zapis</strong> — eksportowane pliki WAV trafiają do <code>Music/4track</code>; projekty i mapy MIDI zapisujesz tam, gdzie wybierzesz w systemowym selektorze Androida.</li>
+  </ul>
+  <p><strong>Polityka prywatności:</strong> <a href="privacy.html">angielska i polska</a> ·
+  <a href="en.html">English only</a> · <a href="pl.html">tylko po polsku</a><br>
+  Kontakt: <a href="mailto:pawel.bochenski@gmail.com">pawel.bochenski@gmail.com</a></p>
+</article>
+</main>
+</body>
+</html>
